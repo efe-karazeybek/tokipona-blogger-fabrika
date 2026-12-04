@@ -7,6 +7,7 @@ import base64
 import random
 import time
 import urllib.request
+import urllib.parse
 from datetime import datetime, timezone
 
 try:
@@ -18,7 +19,9 @@ except ImportError:
     from fontTools.pens.svgPathPen import SVGPathPen
 
 from google import genai
+from google.genai import types
 from google.oauth2.credentials import Credentials
+from google.auth.transport.requests import Request
 from googleapiclient.discovery import build
 
 # 120 Klasik pu Kelimesi
@@ -84,26 +87,27 @@ MODELLER = [
     "gemini-2.5-flash-lite"
 ]
 
-KONU_KATEGORILERI = [
-    "Günlük Yaşam ve Minimalizm Felsefesi",
-    "Doğa, Hava Durumu ve Mevsimler",
-    "Yemek Kültürü ve Mutfak Sohbetleri",
-    "Bilim, Uzay ve Teknoloji Kavramları",
-    "Seyahat, Yolculuk ve Yeni Yerler Keşfetmek",
-    "Duygular, İnsan İlişkileri ve Empati",
-    "Kısa Fabl ve Öğretici Hikayeler",
-    "Zaman, Geçmiş ve Gelecek Üzerine Düşünceler",
-    "Şehir Hayatı, Ulaşım ve Kalabalıklar",
-    "Öğrenmek, Bilgi ve Bilgelik",
-    "Sanat, Müzik ve Yaratıcılık",
-    "Sağlık, Beden ve Zihin Dengesi"
+GORSEL_TARZLARI = [
+    "warm Studio Ghibli inspired watercolor and gouache storybook illustration, soft natural lighting, lush atmospheric details, no text",
+    "minimalist geometric ukiyo-e and Moebius inspired editorial art, crisp ink lines, rich muted palette, atmospheric depth, no text",
+    "cozy hand-painted digital fantasy concept art, glowing lanterns, misty landscapes, expressive brushwork, no text",
+    "retro sci-fi and mystical botanical illustration, clean composition, cinematic color grading, no text"
 ]
 
-YAZI_FORMATLARI = [
-    "İki Kişilik Günlük Diyalog (Soru-Cevap Akışlı)",
-    "Kısa Öğretici Hikaye / Fabl",
-    "Minimalist Felsefe ve Düşünce Denemesi",
-    "Pratik Durum Rehberi ve Örnek Cümle Kalıpları"
+EVREN_KARAKTERLERI = [
+    {"ad": "jan Keli", "kartus": "[kasi epiku lili]", "rol": "Meraklı haritacı ve antik glif avcısı; sırt çantasında taş tabletler ve sıcak bitki çayı taşır."},
+    {"ad": "soweli Pona", "kartus": "[pona olin nasa a]", "rol": "Sisli ormanların bilge kızıl tilkisi; kısa bilmecelerle konuşur ve yolunu kaybedenlere rehberlik eder."},
+    {"ad": "jan Sona", "kartus": "[suno open nasin a]", "rol": "Yüksek dağ gözlemevinde yaşayan yıldız ve hava gözlemcisi; gökyüzündeki işaretleri okur."},
+    {"ad": "kala Lupa", "kartus": "[lukin unpa pali a]", "rol": "Derin mercan mağaralarının gezgini; su altı kalıntılarından unutulmuş hikayeler çıkarır."},
+    {"ad": "jan Tawa", "kartus": "[tawa awen wawa a]", "rol": "Rüzgar gemisiyle adalar arasında mektup ve nadir baharatlar taşıyan gezgin hikaye anlatıcısı."}
+]
+
+TUR_VE_ATMOSFERLER = [
+    "Gizem ve Keşif Hikayesi (3 Sahneden Oluşan Soluksuz Anlatı)",
+    "Bilim Kurgu ve Yıldızlararası Yolculuk Öyküsü (3 Sahneden Oluşan Atmosferik Bilim Kurgu)",
+    "Doğa, Büyülü Gerçekçilik ve Masalsı Fabl (3 Sahneden Oluşan Derinlikli Masal)",
+    "Felsefi Yolculuk ve İnsan Psikolojisi Hikayesi (3 Sahneden Oluşan Düşündürücü Anlatı)",
+    "Günlük Yaşam, Zanaat ve Gizli Şehir Efsanesi (3 Sahneden Oluşan Sıcak Hikaye)"
 ]
 
 ODAK_GRAMERLER = [
@@ -124,30 +128,61 @@ _TTFONT = None
 
 BLOG_STIL_SABLONU = """
 <style>
-  .sk-makale { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.75; color: #1e293b; max-width: 100%; }
-  .sk-rozet-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
-  .sk-rozet { background: #e0f2fe; color: #0369a1; font-size: 0.82em; font-weight: 600; padding: 4px 10px; border-radius: 20px; }
+  .sk-dergi { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.8; color: #1e293b; max-width: 100%; }
+  .sk-ust-etiketler { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .sk-rozet { background: #e0f2fe; color: #0369a1; font-size: 0.82em; font-weight: 600; padding: 5px 12px; border-radius: 20px; }
   .sk-rozet-mor { background: #f3e8ff; color: #6b21a8; }
   .sk-rozet-yesil { background: #dcfce7; color: #15803d; }
-  .sk-kart { background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #0284c7; padding: 16px 20px; margin: 16px 0; border-radius: 8px; }
-  .sk-sitelen { display: flex; flex-direction: column; gap: 14px; color: #0f172a; }
-  .sk-sp-satir { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-height: 36px; }
-  .sk-sp-img { display: inline-block; vertical-align: middle; border: none !important; background: transparent !important; padding: 0 !important; margin: 0 !important; box-shadow: none !important; }
-  .sk-sp-kartus { display: inline-flex; align-items: center; gap: 3px; border: 2px solid #0f172a; border-radius: 10px; padding: 2px 7px; margin: 0 2px; background: #ffffff; }
-  .sk-sp-kelime-yedek { font-family: monospace; font-size: 0.92em; font-weight: 700; padding: 2px 6px; background: #e2e8f0; border-radius: 4px; color: #0f172a; }
-  .sk-latin { font-size: 1.08em; font-weight: 500; color: #1e293b; }
+  .sk-rozet-turuncu { background: #ffedd5; color: #c2410c; }
+
+  .sk-kapak-kutu { position: relative; margin: 16px 0 24px 0; border-radius: 14px; overflow: hidden; box-shadow: 0 10px 25px rgba(15, 23, 42, 0.14); border: 1px solid #cbd5e1; background: #0f172a; }
+  .sk-kapak-img { width: 100% !important; height: auto !important; display: block !important; margin: 0 !important; padding: 0 !important; border: none !important; }
+  .sk-kapak-alt { background: #0f172a; color: #f8fafc; padding: 12px 18px; font-size: 0.9em; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+
+  .sk-onceki-ozet { background: linear-gradient(135deg, #fefce8 0%, #fef3c7 100%); border-left: 4px solid #d97706; padding: 14px 18px; border-radius: 8px; margin-bottom: 20px; font-size: 0.95em; color: #78350f; }
+  .sk-giris { font-size: 1.08em; color: #334155; margin-bottom: 22px; }
+
+  .sk-sahne { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; margin: 22px 0; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04); }
+  .sk-sahne-baslik { font-size: 1.15em; font-weight: 700; color: #0369a1; margin: 0 0 14px 0; padding-bottom: 8px; border-bottom: 2px solid #e0f2fe; display: flex; align-items: center; gap: 8px; }
+
+  .sk-interlinear-kutu { background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #0284c7; border-radius: 8px; padding: 14px 16px; margin-bottom: 14px; }
+  .sk-interlinear-etiket { font-size: 0.78em; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; color: #0284c7; margin-bottom: 10px; }
+  .sk-sp-satir { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 6px; margin-bottom: 10px; }
+  .sk-sp-satir:last-child { margin-bottom: 0; }
+  .sk-glif-hucre { display: inline-flex; flex-direction: column; align-items: center; justify-content: flex-end; padding: 3px 4px; border-radius: 6px; background: #ffffff; border: 1px solid #e2e8f0; min-width: 36px; }
+  .sk-glif-alt-yazi { font-size: 0.72em; font-weight: 600; color: #475569; margin-top: 2px; line-height: 1.1; font-family: monospace; }
+  .sk-sp-img { display: block !important; border: none !important; background: transparent !important; padding: 0 !important; margin: 0 !important; box-shadow: none !important; }
+  .sk-sp-kartus { display: inline-flex; align-items: center; gap: 3px; border: 2px solid #0f172a; border-radius: 10px; padding: 2px 6px; background: #ffffff; }
+  .sk-sp-kelime-yedek { font-family: monospace; font-size: 0.9em; font-weight: 700; padding: 4px 6px; background: #e2e8f0; border-radius: 4px; color: #0f172a; }
+
+  .sk-latin-blok { font-size: 1.05em; font-weight: 600; color: #0f172a; background: #f1f5f9; padding: 12px 16px; border-radius: 8px; margin-bottom: 12px; }
+  .sk-tr-blok { font-size: 1.02em; color: #1e293b; padding: 4px 2px; }
+
+  .sk-siir-kutu { background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%); border: 1px solid #ddd6fe; border-left: 5px solid #7c3aed; border-radius: 12px; padding: 20px; margin: 24px 0; }
+  .sk-siir-baslik { color: #5b21b6; font-weight: 700; font-size: 1.12em; margin: 0 0 12px 0; }
+
+  .sk-senaryo-kutu { background: #f0fdf4; border: 1px solid #bbf7d0; border-left: 5px solid #16a34a; border-radius: 12px; padding: 20px; margin: 24px 0; }
+  .sk-senaryo-secim { background: #ffffff; border: 1px solid #dcfce7; border-radius: 8px; padding: 10px 14px; margin-top: 10px; }
+  .sk-senaryo-secim summary { cursor: pointer; font-weight: 700; color: #15803d; user-select: none; }
+
+  .sk-muhur-kutu { text-align: center; background: #0f172a; color: #f8fafc; border-radius: 14px; padding: 24px 18px; margin: 26px 0; }
+  .sk-muhur-cerceve { display: inline-flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; background: #ffffff; padding: 14px 22px; border-radius: 14px; border: 3px solid #38bdf8; margin: 12px 0; }
+
   .sk-tablo { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.95em; }
   .sk-tablo th { background: #0284c7; color: #ffffff; text-align: left; padding: 10px; }
   .sk-tablo td { border-bottom: 1px solid #e2e8f0; padding: 10px; vertical-align: middle; }
   .sk-tablo tr:nth-child(even) { background: #f8fafc; }
   .sk-etiket-pu { background: #e0f2fe; color: #0369a1; padding: 2px 6px; border-radius: 4px; font-size: 0.78em; font-weight: bold; }
   .sk-etiket-ku { background: #fef3c7; color: #b45309; padding: 2px 6px; border-radius: 4px; font-size: 0.78em; font-weight: bold; }
-  .sk-quiz { background: #f1f5f9; padding: 16px; border-radius: 10px; margin-top: 20px; border: 1px solid #cbd5e1; }
+
+  .sk-quiz { background: #f1f5f9; padding: 18px; border-radius: 12px; margin-top: 22px; border: 1px solid #cbd5e1; }
   .sk-soru { margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid #cbd5e1; }
   .sk-soru:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
   .sk-quiz details summary { cursor: pointer; font-weight: 600; color: #0284c7; margin-top: 8px; user-select: none; }
-  .sk-ilgili { background: #eff6ff; padding: 15px 18px; border-radius: 8px; margin-top: 22px; border: 1px solid #bfdbfe; }
-  .sk-alt-bilgi { margin-top: 22px; padding: 12px; background: #f8fafc; border-top: 2px solid #e2e8f0; font-size: 0.85em; color: #475569; text-align: center; border-radius: 0 0 8px 8px; }
+
+  .sk-gelecek-bolum { background: #eff6ff; border: 1px dashed #3b82f6; padding: 16px 18px; border-radius: 10px; margin-top: 22px; color: #1e3a8a; }
+  .sk-ilgili { background: #f8fafc; padding: 15px 18px; border-radius: 10px; margin-top: 18px; border: 1px solid #e2e8f0; }
+  .sk-alt-bilgi { margin-top: 24px; padding: 14px; background: #0f172a; color: #cbd5e1; font-size: 0.85em; text-align: center; border-radius: 10px; }
 </style>
 """
 
@@ -230,13 +265,18 @@ def sitelen_data_uri_getir(kelime):
         SVG_URI_CACHE[k] = None
         return None
 
-def kelimeyi_glif_html_yap(kelime, boyut=32):
+def kelimeyi_glif_html_yap(kelime, boyut=30, alt_yazi_goster=False):
     uri = sitelen_data_uri_getir(kelime)
     if uri:
-        return f'<img class="sk-sp-img" src="{uri}" alt="{kelime}" title="{kelime}" width="{boyut}" height="{boyut}" style="width:{boyut}px;height:{boyut}px;" />'
+        img = f'<img class="sk-sp-img" src="{uri}" alt="{kelime}" title="{kelime}" width="{boyut}" height="{boyut}" style="width:{boyut}px;height:{boyut}px;" />'
+        if alt_yazi_goster:
+            return f'<span class="sk-glif-hucre">{img}<span class="sk-glif-alt-yazi">{kelime.lower()}</span></span>'
+        return img
+    if alt_yazi_goster:
+        return f'<span class="sk-glif-hucre"><span class="sk-sp-kelime-yedek">{kelime}</span></span>'
     return f'<span class="sk-sp-kelime-yedek">{kelime}</span>'
 
-def sitelen_pona_svg_derle(ascii_metin):
+def sitelen_pona_interlinear_derle(ascii_metin, boyut=30, alt_yazi_goster=True):
     parcalar = re.split(r'<br\s*/?>|\n', ascii_metin, flags=re.IGNORECASE)
     satirlar_html = []
 
@@ -250,14 +290,101 @@ def sitelen_pona_svg_derle(ascii_metin):
             if tok.startswith("[") and tok.endswith("]"):
                 ic_kelimeler = re.findall(r'[a-zA-Z]+', tok[1:-1])
                 if ic_kelimeler:
-                    kartus_ici = "".join(kelimeyi_glif_html_yap(w, boyut=24) for w in ic_kelimeler)
-                    satir_oge_html.append(f'<span class="sk-sp-kartus">{kartus_ici}</span>')
+                    kartus_ici = "".join(kelimeyi_glif_html_yap(w, boyut=22, alt_yazi_goster=False) for w in ic_kelimeler)
+                    etiket = "".join(w[0].upper() for w in ic_kelimeler)
+                    if alt_yazi_goster:
+                        satir_oge_html.append(
+                            f'<span class="sk-glif-hucre"><span class="sk-sp-kartus">{kartus_ici}</span>'
+                            f'<span class="sk-glif-alt-yazi">[{etiket}]</span></span>'
+                        )
+                    else:
+                        satir_oge_html.append(f'<span class="sk-sp-kartus">{kartus_ici}</span>')
             else:
-                satir_oge_html.append(kelimeyi_glif_html_yap(tok, boyut=32))
+                satir_oge_html.append(kelimeyi_glif_html_yap(tok, boyut=boyut, alt_yazi_goster=alt_yazi_goster))
         if satir_oge_html:
             satirlar_html.append(f'<div class="sk-sp-satir">{"".join(satir_oge_html)}</div>')
 
     return "".join(satirlar_html)
+
+def blogger_medyaya_yukle(gorsel_bytes, dosya_adi, creds):
+    try:
+        if not creds.valid:
+            creds.refresh(Request())
+        upload_url = "https://picasaweb.google.com/data/feed/api/user/default/albumid/default"
+        req = urllib.request.Request(
+            upload_url,
+            data=gorsel_bytes,
+            headers={
+                "Authorization": f"Bearer {creds.token}",
+                "Content-Type": "image/jpeg",
+                "Slug": dosya_adi,
+                "GData-Version": "2"
+            },
+            method="POST"
+        )
+        with urllib.request.urlopen(req, timeout=25) as resp:
+            xml_cevap = resp.read().decode("utf-8", errors="ignore")
+            eslesme = re.search(r'<media:content[^>]+url=["\']([^"\']+)["\']', xml_cevap)
+            if not eslesme:
+                eslesme = re.search(r'src=["\'](https://[^"\']+googleusercontent\.com[^"\']+)["\']', xml_cevap)
+            if eslesme:
+                kalici_url = eslesme.group(1)
+                kalici_url = re.sub(r'/s\d+/', '/s1200/', kalici_url)
+                print(f"Görsel Blogger sunucusuna kalıcı yüklendi: {kalici_url}")
+                return kalici_url
+    except Exception as e:
+        print(f"Blogger medya yükleme hatası: {e}")
+    return None
+
+def gorsel_uret_ve_yukle(sahne_prompt, stil, creds, etiket="kapak", genislik=1280, yukseklik=720):
+    tam_prompt = f"{sahne_prompt}, {stil}"
+    gorsel_bytes = None
+
+    # 1. Önce Gemini Imagen ile üretmeyi dene
+    anahtar = os.environ.get("GEMINI_API_KEY") or os.environ.get("GEMINI_API_KEY_2")
+    if anahtar:
+        try:
+            client = genai.Client(api_key=anahtar)
+            res = client.models.generate_images(
+                model="imagen-3.0-generate-002",
+                prompt=tam_prompt,
+                config=types.GenerateImagesConfig(
+                    number_of_images=1,
+                    aspect_ratio="16:9",
+                    output_mime_type="image/jpeg"
+                )
+            )
+            if res.generated_images:
+                gorsel_bytes = res.generated_images[0].image.image_bytes
+                print(f"Imagen 3 görsel üretti ({etiket}).")
+        except Exception as e:
+            print(f"Imagen 3 atlandı ({etiket}): {e}")
+
+    # 2. Yedek olarak Pollinations Flux modelinden görsel indir
+    if not gorsel_bytes:
+        try:
+            seed = random.randint(1000, 999999)
+            encoded = urllib.parse.quote(tam_prompt)
+            url = f"https://image.pollinations.ai/prompt/{encoded}?width={genislik}&height={yukseklik}&seed={seed}&nologo=true&model=flux"
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(req, timeout=35) as resp:
+                veri = resp.read()
+                if len(veri) > 5000:
+                    gorsel_bytes = veri
+                    print(f"Pollinations görsel üretti ({etiket}).")
+        except Exception as e:
+            print(f"Pollinations görsel hatası ({etiket}): {e}")
+
+    if not gorsel_bytes:
+        return None
+
+    # Blogger sunucusuna kalıcı yükle; olmazsa sıkıştırılmış Base64 kullan
+    kalici_url = blogger_medyaya_yukle(gorsel_bytes, f"serbest_kursu_{etiket}_{int(time.time())}.jpg", creds)
+    if kalici_url:
+        return kalici_url
+
+    b64 = base64.b64encode(gorsel_bytes).decode("ascii")
+    return f"data:image/jpeg;base64,{b64}"
 
 def hafiza_yukle():
     if os.path.exists(STATE_FILE):
@@ -265,13 +392,16 @@ def hafiza_yukle():
             veri = json.load(f)
             for w in TUM_SOZLUK:
                 veri.setdefault("kelime_frekansi", {}).setdefault(w, 0)
+            veri.setdefault("son_bolum_ozeti", "")
+            veri.setdefault("gelecek_kanca", "")
             return veri
     return {
         "toplam_yazi": 0,
-        "kategori_sayaclari": {k: 0 for k in KONU_KATEGORILERI},
+        "tur_sayaclari": {t: 0 for t in TUR_VE_ATMOSFERLER},
         "gramer_sayaclari": {g: 0 for g in ODAK_GRAMERLER},
-        "format_sayaclari": {fmt: 0 for fmt in YAZI_FORMATLARI},
         "kelime_frekansi": {w: 0 for w in TUM_SOZLUK},
+        "son_bolum_ozeti": "",
+        "gelecek_kanca": "",
         "arsiv": []
     }
 
@@ -290,7 +420,7 @@ def hedef_kelimeleri_sec(hafiza):
     frekanslar = hafiza.get("kelime_frekansi", {})
     sirali_pu = sorted(PU_KELIMELER, key=lambda w: (frekanslar.get(w, 0), random.random()))
     sirali_genis = sorted(GENISLETILMIS_KELIMELER, key=lambda w: (frekanslar.get(w, 0), random.random()))
-    return sirali_pu[:3] + sirali_genis[:2]
+    return sirali_pu[:4] + sirali_genis[:2]
 
 def gemini_cagir(prompt, json_modu=True):
     anahtarlar = [
@@ -324,65 +454,120 @@ def gemini_cagir(prompt, json_modu=True):
     raise RuntimeError(f"Tüm model ve API anahtarları başarısız oldu: {son_hata}")
 
 def makale_uret_ve_denetle(hafiza):
-    kategori = en_az_islenen_sec(hafiza["kategori_sayaclari"], KONU_KATEGORILERI)
+    tur = en_az_islenen_sec(hafiza["tur_sayaclari"], TUR_VE_ATMOSFERLER)
     odak_gramer = en_az_islenen_sec(hafiza["gramer_sayaclari"], ODAK_GRAMERLER)
-    yazi_formati = en_az_islenen_sec(hafiza["format_sayaclari"], YAZI_FORMATLARI)
     hedef_kelimeler = hedef_kelimeleri_sec(hafiza)
-    son_basliklar = [y["baslik"] for y in hafiza["arsiv"][-45:]]
+    secilen_karakterler = random.sample(EVREN_KARAKTERLERI, 2)
+    son_basliklar = [y["baslik"] for y in hafiza["arsiv"][-40:]]
+    onceki_ozet = hafiza.get("son_bolum_ozeti", "")
+    onceki_kanca = hafiza.get("gelecek_kanca", "")
 
     yazar_prompt = f"""
-    Sen uzman bir Toki Pona dilbilimcisi, sitelen pona eğitmeni ve 'Serbest Kürsü' blog yazarısın.
-    Bu, serinin {hafiza['toplam_yazi'] + 1}. yazısıdır.
+    Sen ödüllü bir fantastik/edebi öykü yazarı, Toki Pona dilbilimcisi ve 'Serbest Kürsü' dergisinin başyazarısın.
+    Bu, serinin {hafiza['toplam_yazi'] + 1}. bölümüdür. Sıkıcı bir gramer kartı değil, okuru içine çeken gerçek bir öykü ve kültür sayısı hazırla!
 
-    Parametreler:
-    - Kategori: {kategori}
-    - Yazı Formatı: {yazi_formati}
+    Bölüm Parametreleri:
+    - Tür ve Atmosfer: {tur}
+    - Başroldeki Karakterler: {secilen_karakterler}
     - Özel Gramer Odağı: {odak_gramer}
-    - Metinde Mutlaka Geçmesi Gereken 5 Hedef Kelime (3 klasik pu + 2 genişletilmiş nimi ku/sin): {hedef_kelimeler}
-    - Daha Önce İşlenen Başlıklar (kesinlikle tekrar etme): {son_basliklar}
+    - Hikayede Mutlaka Geçmesi Gereken 6 Hedef Kelime (4 pu + 2 nimi ku/sin): {hedef_kelimeler}
+    - Önceki Bölüm Özeti: {onceki_ozet if onceki_ozet else "Bu evrenin açılış bölümü."}
+    - Önceki Bölümden Kalan Merak Kancası: {onceki_kanca if onceki_kanca else "Gizemli bir başlangıç."}
+    - Kullanılmış Başlıklar (tekrar etme): {son_basliklar}
 
     Kurallar:
     1. Toki Pona (pu + nimi ku suli + Linku yaygın nimi sin) dilbilgisine %100 sadık kal. Özel isimler dışında büyük harf kullanma.
-    2. Verilen 5 hedef kelimenin TAMAMINI metinde doğal ve doğru dilbilgisiyle kullan.
-    3. Diyalog formatı seçildiyse konuşmacıları 'jan A:' ve 'jan B:' şeklinde ayır.
-    4. 'sitelen_pona_ascii' alanına Toki Pona metninin tamamını SADECE küçük harflerle, noktalama işareti OLMADAN yaz (satır başları için <br> kullan, özel isim varsa [t e l i] gibi köşeli parantez içinde her harf için geçerli bir Toki Pona kelimesi kullan).
-    5. 'sozluk_ve_gramer' tablosunda SADECE metinde bizzat geçen kelimeleri açıkla; metinde hiç geçmeyen bir kelimeyi tabloya koyma. 'katman' alanına klasik 120 kelimedeyse 'pu', dışındaysa 'nimi ku / sin' yaz.
-    6. 'mini_test' bölümünde 3 adet öğretici, çeldiricileri mantıklı çoktan seçmeli soru üret.
+    2. Hikayeyi **3 ayrı sahne** halinde kurgula: Sahne 1 (Atmosfer ve Gizem), Sahne 2 (Karşılaşma ve Düğüm), Sahne 3 (Keşif ve Çözülme). Her sahnede en az 4-5 zengin, akıcı Toki Pona cümlesi olsun.
+    3. Karakter isimleri geçtiğinde Sitelen Pona alanında verilen kartuşları kullan (örneğin {secilen_karakterler[0]['kartus']}).
+    4. 'sitelen_pona_ascii' alanlarında nokta, virgül, soru işareti, ünlem, iki nokta veya büyük harf KESİNLİKLE olmasın; sadece küçük harf, boşluk, kartuş [...] ve satır sonu için <br> kullan.
+    5. Hikayenin ruhuna uygun **kafiyeli ve ritmik 4 dizelik bir Toki Pona şiir / şarkı** yaz ('siir_bolumu').
+    6. Okura hikayenin sonunda **"Sen Olsan Ne Yapardın?"** diye soran 2 seçenekli interaktif bir Toki Pona diyalog seçimi hazırla ('interaktif_senaryo').
+    7. Yazının sonu için hikayenin ana fikrini özetleyen bilgece bir **Toki Pona Atasözü / Mührü** yaz ('atasozu_muhru').
+    8. Görsel üretim motoru için 2 adet detaylı İngilizce sahne tasviri ('kapak_gorsel_prompt' ve 'ara_sahne_gorsel_prompt') yaz; görsellerin içinde yazı/harf bulunmasın.
+    9. 'sozluk_ve_gramer' tablosuna SADECE hikayede bizzat geçen kelimeleri koy (en az 8 kelime).
 
     SADECE aşağıdaki JSON şemasını döndür:
     {{
-      "baslik": "Dikkat Çekici Türkçe ve Toki Pona Başlık",
-      "etiketler": ["Toki Pona", "Sitelen Pona", "Dil Öğrenimi", "{kategori.split()[0]}"],
-      "giris_turkce": "Okuru içine çeken 2-3 cümlelik Türkçe giriş ve yazının gramer/kelime hedefi.",
-      "toki_pona_latin": "Noktalama işaretli, akıcı 3 paragraflık Toki Pona metni (HTML <br> ile paragraf ayır).",
-      "sitelen_pona_ascii": "toki_pona_latin metninin noktalama isaretsiz, tamamen kucuk harfli hali (HTML <br> ile paragraf ayır).",
-      "turkce_ceviri": "Metnin doğal ve akıcı Türkçe tam çevirisi (HTML <br> ile paragraf ayır).",
+      "baslik": "Edebi ve Merak Uyandıran Türkçe + Toki Pona Bölüm Başlığı",
+      "etiketler": ["Toki Pona", "Sitelen Pona", "Hikaye", "Serbest Kürsü"],
+      "kapak_gorsel_prompt": "Detailed English visual scene description for cover illustration, characters, environment, mood, lighting",
+      "kapak_altyazi": "Kapak görseli için atmosferik Türkçe alt yazı",
+      "ara_sahne_gorsel_prompt": "Detailed English visual scene description for the climax scene in Scene 2",
+      "ara_sahne_altyazi": "2. sahne görseli için Türkçe alt yazı",
+      "giris_turkce": "Okuru hikayenin atmosferine sokan edebi giriş paragrafı ve bu bölümdeki dil hedefleri.",
+      "sahneler": [
+        {{
+          "sahne_baslik": "Sahne 1: ...",
+          "toki_pona_latin": "Noktalama işaretli akıcı Toki Pona paragrafı",
+          "sitelen_pona_ascii": "noktalama isaretsiz kucuk harfli sitelen pona metni",
+          "turkce_ceviri": "Edebi ve akıcı Türkçe çevirisi"
+        }},
+        {{
+          "sahne_baslik": "Sahne 2: ...",
+          "toki_pona_latin": "...",
+          "sitelen_pona_ascii": "...",
+          "turkce_ceviri": "..."
+        }},
+        {{
+          "sahne_baslik": "Sahne 3: ...",
+          "toki_pona_latin": "...",
+          "sitelen_pona_ascii": "...",
+          "turkce_ceviri": "..."
+        }}
+      ],
+      "siir_bolumu": {{
+        "baslik": "Şiirin/Şarkının Başlığı",
+        "toki_pona_latin": "Dize 1<br>Dize 2<br>Dize 3<br>Dize 4",
+        "sitelen_pona_ascii": "dize 1<br>dize 2<br>dize 3<br>dize 4",
+        "turkce_ceviri": "Türkçe şiirsel çevirisi"
+      }},
+      "interaktif_senaryo": {{
+        "durum_turkce": "Okurun hikayenin kahramanı olarak vereceği karar anı",
+        "secenekler": [
+          {{
+            "secenek_baslik": "Seçenek A: ...",
+            "toki_pona_yanit": "Kahramanın söyleyeceği Toki Pona cümlesi",
+            "turkce_karsilik": "Türkçe karşılığı ve hikayeye etkisi"
+          }},
+          {{
+            "secenek_baslik": "Seçenek B: ...",
+            "toki_pona_yanit": "Kahramanın söyleyeceği Toki Pona cümlesi",
+            "turkce_karsilik": "Türkçe karşılığı ve hikayeye etkisi"
+          }}
+        ]
+      }},
+      "atasozu_muhru": {{
+        "toki_pona_latin": "Kısa bilgece Toki Pona özdeyişi",
+        "sitelen_pona_ascii": "kisa bilgece toki pona ozdeyisi",
+        "turkce_anlam": "Türkçe felsefi açıklaması"
+      }},
       "cumle_analizi": [
-        {{"cumle": "Metinden seçilen kritik bir Toki Pona cümlesi", "cozumleme": "Özne / Edat / Yüklem / Nesne kırılımı ve Türkçe mantığı"}}
+        {{"cumle": "Hikayeden seçilen önemli cümle", "cozumleme": "Özne / Edat / Yüklem / Nesne kırılımı"}}
       ],
       "sozluk_ve_gramer": [
         {{"kelime": "kelime", "katman": "pu veya nimi ku / sin", "tur": "İsim / Fiil / Sıfat / Edat", "anlam": "Türkçe anlamı"}}
       ],
       "mini_test": [
         {{
-          "soru": "Soru metni",
+          "soru": "Hikaye ve gramerle ilgili soru",
           "secenekler": ["A) ...", "B) ...", "C) ..."],
           "dogru_cevap": "B) ...",
-          "aciklama": "Neden doğru olduğunun kısa açıklaması."
+          "aciklama": "Kısa açıklama"
         }}
-      ]
+      ],
+      "bu_bolum_ozeti": "Hafızaya kaydedilecek 2 cümlelik Türkçe bölüm özeti",
+      "gelecek_bolum_kancasi": "Okura bir sonraki bölümde ne olacağını merak ettiren 2 cümlelik gizemli kapanış"
     }}
     """
     taslak_metin = gemini_cagir(yazar_prompt, json_modu=True)
 
     denetci_prompt = f"""
-    Sen titiz bir Toki Pona (pu + ku + Linku sözlüğü) baş editörü ve sitelen pona kalite kontrol uzmanısın.
+    Sen titiz bir Toki Pona (pu + ku + Linku sözlüğü) baş editörü ve edebiyat yönetmenisin.
     Aşağıdaki JSON taslağını denetle ve hataları sessizce düzelt:
-    1. Toki Pona metninde eksik 'li' veya 'e' edatı, yanlış 'pi' kullanımı veya cümle dizilimi hatası varsa düzelt. Hedef kelimelerin ({hedef_kelimeler}) hepsinin metinde geçtiğinden emin ol.
-    2. 'sitelen_pona_ascii' alanında nokta, virgül, soru işareti, ünlem, iki nokta veya büyük harf kalmışsa hepsini temizle. Kartuş [...] içinde sadece geçerli Toki Pona kelimeleri bulunsun.
-    3. 'sozluk_ve_gramer' tablosunda metinde geçmeyen herhangi bir kelime varsa çıkar.
-    4. 'mini_test' içindeki 'dogru_cevap' alanının 'secenekler' listesindeki şıklardan biriyle birebir aynı olduğunu doğrula.
-    5. Türkçe anlatım bozukluklarını akıcı hale getir.
+    1. Tüm sahnelerdeki, şiirdeki ve atasözündeki Toki Pona cümlelerinin dilbilgisi hatasız ('li', 'e', 'pi', 'la' kurallarına tam uygun) olduğundan emin ol. Hedef kelimelerin ({hedef_kelimeler}) hepsinin hikayede geçtiğini doğrula.
+    2. BÜTÜN 'sitelen_pona_ascii' alanlarında (sahneler, şiir, atasözü) nokta, virgül, soru işareti, ünlem, iki nokta veya büyük harf varsa tamamen temizle; sadece küçük harf, boşluk, geçerli Toki Pona kelimeleri içeren [...] kartuşları ve <br> kalsın.
+    3. 'sozluk_ve_gramer' tablosunda hikayede geçmeyen kelime varsa çıkar.
+    4. 'mini_test' içindeki 'dogru_cevap' değerinin 'secenekler' listesindeki bir şıkla birebir eşleştiğini doğrula.
 
     Taslak JSON:
     {taslak_metin}
@@ -392,44 +577,124 @@ def makale_uret_ve_denetle(hafiza):
     final_metin = gemini_cagir(denetci_prompt, json_modu=True)
     veri = json.loads(final_metin)
 
-    veri["_secilen_kategori"] = kategori
+    veri["_secilen_tur"] = tur
     veri["_secilen_gramer"] = odak_gramer
-    veri["_secilen_format"] = yazi_formati
     veri["_hedef_kelimeler"] = hedef_kelimeler
+    veri["_karakterler"] = [c["ad"] for c in secilen_karakterler]
     return veri
 
-def ilgili_yazilar_html(hafiza, mevcut_kategori):
+def ilgili_yazilar_html(hafiza):
     adaylar = [y for y in hafiza["arsiv"] if y.get("url")]
     if not adaylar:
         return ""
-    ayni_kategori = [y for y in adaylar if y.get("kategori") == mevcut_kategori]
-    secilenler = random.sample(ayni_kategori, min(2, len(ayni_kategori)))
-    if len(secilenler) < 2:
-        kalanlar = [y for y in adaylar if y not in secilenler]
-        secilenler += random.sample(kalanlar, min(2 - len(secilenler), len(kalanlar)))
+    secilenler = random.sample(adaylar, min(3, len(adaylar)))
     linkler = "".join(
-        f"<li><a href='{y['url']}' target='_blank'>{y['baslik']}</a></li>"
+        f"<li><a href='{y['url']}' target='_blank'><b>Bölüm #{y['no']}:</b> {y['baslik']}</a></li>"
         for y in secilenler
     )
     return f"""
     <div class="sk-ilgili">
-      <h4>🔗 Serbest Kürsü'de Okumaya Devam Et</h4>
+      <h4>📚 Serbest Kürsü Külliyatından Diğer Bölümler</h4>
       <ul>{linkler}</ul>
     </div>
     """
 
-def html_derle(veri, hafiza):
+def html_derle(veri, hafiza, kapak_url, ara_sahne_url):
+    onceki_ozet_html = ""
+    if hafiza.get("son_bolum_ozeti"):
+        onceki_ozet_html = f"""
+        <div class="sk-onceki-ozet">
+          <b>📜 Önceki Bölümden Hatırlatma:</b> {hafiza['son_bolum_ozeti']}
+        </div>
+        """
+
+    kapak_html = ""
+    if kapak_url:
+        kapak_html = f"""
+        <div class="sk-kapak-kutu">
+          <img class="sk-kapak-img" src="{kapak_url}" alt="{veri['baslik']}" />
+          <div class="sk-kapak-alt">
+            <span>🎨 {veri.get('kapak_altyazi', 'Serbest Kürsü Özel İllüstrasyonu')}</span>
+            <span>Bölüm #{hafiza['toplam_yazi'] + 1}</span>
+          </div>
+        </div>
+        """
+
+    sahneler_html = ""
+    for idx, s in enumerate(veri.get("sahneler", []), 1):
+        interlinear = sitelen_pona_interlinear_derle(s.get("sitelen_pona_ascii", ""), boyut=28, alt_yazi_goster=True)
+        ara_gorsel_html = ""
+        if idx == 2 and ara_sahne_url:
+            ara_gorsel_html = f"""
+            <div class="sk-kapak-kutu" style="margin:16px 0;">
+              <img class="sk-kapak-img" src="{ara_sahne_url}" alt="{s.get('sahne_baslik', 'Sahne 2')}" />
+              <div class="sk-kapak-alt">
+                <span>🖼️ {veri.get('ara_sahne_altyazi', 'Hikayenin Kırılma Anı')}</span>
+              </div>
+            </div>
+            """
+
+        sahneler_html += f"""
+        <div class="sk-sahne">
+          <h3 class="sk-sahne-baslik">📖 {s.get('sahne_baslik', f'Sahne {idx}')}</h3>
+          {ara_gorsel_html}
+          <div class="sk-interlinear-kutu">
+            <div class="sk-interlinear-etiket">✍️ Çift Katmanlı Sitelen Pona Okuma Kartı (Glif + Kelime)</div>
+            {interlinear}
+          </div>
+          <div class="sk-latin-blok">{s.get('toki_pona_latin', '')}</div>
+          <div class="sk-tr-blok">{s.get('turkce_ceviri', '')}</div>
+        </div>
+        """
+
+    siir = veri.get("siir_bolumu", {})
+    siir_glif = sitelen_pona_interlinear_derle(siir.get("sitelen_pona_ascii", ""), boyut=26, alt_yazi_goster=True)
+    siir_html = f"""
+    <div class="sk-siir-kutu">
+      <div class="sk-siir-baslik">🎶 Bölümün Şiiri ve Ritmi: {siir.get('baslik', 'kalama pona')}</div>
+      <div style="margin-bottom:12px;">{siir_glif}</div>
+      <p style="font-weight:700; color:#4c1d95; margin-bottom:8px;">{siir.get('toki_pona_latin', '')}</p>
+      <p style="color:#3b0764; font-style:italic; margin:0;">{siir.get('turkce_ceviri', '')}</p>
+    </div>
+    """
+
+    senaryo = veri.get("interaktif_senaryo", {})
+    secenekler_html = ""
+    for sec in senaryo.get("secenekler", []):
+        secenekler_html += f"""
+        <details class="sk-senaryo-secim">
+          <summary>{sec.get('secenek_baslik', 'Seçim')}</summary>
+          <p style="margin:8px 0 4px 0; font-weight:700; color:#0f172a;">🗣️ "{sec.get('toki_pona_yanit', '')}"</p>
+          <p style="margin:0; color:#166534;">↳ {sec.get('turkce_karsilik', '')}</p>
+        </details>
+        """
+    senaryo_html = f"""
+    <div class="sk-senaryo-kutu">
+      <h3 style="margin-top:0; color:#15803d;">🧭 Sen Olsan Ne Yapardın? (İnteraktif Karar Anı)</h3>
+      <p style="margin-bottom:8px;">{senaryo.get('durum_turkce', '')}</p>
+      {secenekler_html}
+    </div>
+    """
+
+    muhur = veri.get("atasozu_muhru", {})
+    muhur_glif = sitelen_pona_interlinear_derle(muhur.get("sitelen_pona_ascii", ""), boyut=36, alt_yazi_goster=False)
+    muhur_html = f"""
+    <div class="sk-muhur-kutu">
+      <div style="font-size:0.82em; letter-spacing:1.2px; text-transform:uppercase; color:#38bdf8; font-weight:700;">🏛️ Günün Bilgelik Mührü</div>
+      <div class="sk-muhur-cerceve">{muhur_glif}</div>
+      <div style="font-size:1.15em; font-weight:700; color:#ffffff; margin-top:6px;">“{muhur.get('toki_pona_latin', '')}”</div>
+      <div style="font-size:0.95em; color:#cbd5e1; margin-top:4px;">{muhur.get('turkce_anlam', '')}</div>
+    </div>
+    """
+
     sozluk_satirlari = ""
     for item in veri.get("sozluk_ve_gramer", []):
         kelime_str = item.get("kelime", "").strip()
         saf_kelime = kelime_str.lower().split()[0] if kelime_str else ""
-        glif_ikon = kelimeyi_glif_html_yap(saf_kelime, boyut=24) if saf_kelime else ""
-        if saf_kelime in PU_KELIMELER:
-            etiket = '<span class="sk-etiket-pu">pu</span>'
-        else:
-            etiket = '<span class="sk-etiket-ku">nimi ku / sin</span>'
+        glif_ikon = kelimeyi_glif_html_yap(saf_kelime, boyut=26, alt_yazi_goster=False) if saf_kelime else ""
+        etiket = '<span class="sk-etiket-pu">pu</span>' if saf_kelime in PU_KELIMELER else '<span class="sk-etiket-ku">nimi ku / sin</span>'
         sozluk_satirlari += (
-            f"<tr><td>{glif_ikon} <b>{kelime_str}</b> {etiket}</td>"
+            f"<tr><td><div style='display:flex;align-items:center;gap:8px;'>{glif_ikon} <b>{kelime_str}</b> {etiket}</div></td>"
             f"<td><i>{item.get('tur','')}</i></td>"
             f"<td>{item.get('anlam','')}</td></tr>"
         )
@@ -453,59 +718,53 @@ def html_derle(veri, hafiza):
         </div>
         """
 
-    sitelen_svg_blok = sitelen_pona_svg_derle(veri['sitelen_pona_ascii'])
     islenen_kelime_sayisi = sum(1 for v in hafiza["kelime_frekansi"].values() if v > 0)
     kapsam_yuzdesi = min(100, round((islenen_kelime_sayisi / len(TUM_SOZLUK)) * 100))
-    ic_linkler = ilgili_yazilar_html(hafiza, veri["_secilen_kategori"])
+    ic_linkler = ilgili_yazilar_html(hafiza)
 
     return f"""
     {BLOG_STIL_SABLONU}
-    <div class="sk-makale">
-      <div class="sk-rozet-bar">
-        <span class="sk-rozet">📂 {veri['_secilen_kategori']}</span>
-        <span class="sk-rozet sk-rozet-mor">🧩 {veri['_secilen_format']}</span>
-        <span class="sk-rozet sk-rozet-yesil">🎯 Odak (pu + ku): {', '.join(veri['_hedef_kelimeler'])}</span>
+    <div class="sk-dergi">
+      <div class="sk-ust-etiketler">
+        <span class="sk-rozet">🌌 {veri['_secilen_tur'].split('(')[0].strip()}</span>
+        <span class="sk-rozet sk-rozet-mor">🎭 Karakterler: {', '.join(veri['_karakterler'])}</span>
+        <span class="sk-rozet sk-rozet-yesil">🎯 Kelimeler: {', '.join(veri['_hedef_kelimeler'])}</span>
+        <span class="sk-rozet sk-rozet-turuncu">🧩 Gramer: {veri['_secilen_gramer']}</span>
       </div>
 
-      <p>{veri['giris_turkce']}</p>
+      {kapak_html}
+      {onceki_ozet_html}
 
-      <h3>✍️ Sitelen Pona (Hiyeroglif Yazım)</h3>
-      <div class="sk-kart">
-        <div class="sk-sitelen">{sitelen_svg_blok}</div>
-      </div>
+      <p class="sk-giris">{veri['giris_turkce']}</p>
 
-      <h3>📖 Toki Pona (Latin Alfabesi)</h3>
-      <div class="sk-kart sk-latin">
-        <p>{veri['toki_pona_latin']}</p>
-      </div>
-
-      <h3>🇹🇷 Türkçe Çevirisi</h3>
-      <p>{veri['turkce_ceviri']}</p>
+      {sahneler_html}
+      {siir_html}
+      {senaryo_html}
+      {muhur_html}
 
       <h3>🔍 Cümle Yapısı Çözümlemesi</h3>
-      <ul>
-        {cumle_satirlari}
-      </ul>
+      <ul>{cumle_satirlari}</ul>
 
-      <h3>📚 Kelime ve Gramer Tablosu</h3>
+      <h3>📚 Bölüm Sözlüğü ve Glif Rehberi</h3>
       <table class="sk-tablo">
         <thead>
-          <tr><th>Kelime</th><th>Tür</th><th>Anlamı</th></tr>
+          <tr><th>Glif ve Kelime</th><th>Tür</th><th>Anlamı</th></tr>
         </thead>
-        <tbody>
-          {sozluk_satirlari}
-        </tbody>
+        <tbody>{sozluk_satirlari}</tbody>
       </table>
 
-      <h3>🧠 Kendini Test Et (Mini Alıştırma)</h3>
-      <div class="sk-quiz">
-        {quiz_html}
+      <h3>🧠 Okuma ve Anlama Testi</h3>
+      <div class="sk-quiz">{quiz_html}</div>
+
+      <div class="sk-gelecek-bolum">
+        <b>🔮 Gelecek Bölümde Ne Olacak?</b><br>
+        {veri.get('gelecek_bolum_kancasi', 'Yolculuk yeni sırlarla devam edecek...')}
       </div>
 
       {ic_linkler}
 
       <div class="sk-alt-bilgi">
-        Serbest Kürsü Toki Pona Külliyatı • Bölüm #{hafiza['toplam_yazi'] + 1} • Genişletilmiş Sözlük Kapsamı: %{kapsam_yuzdesi} ({islenen_kelime_sayisi}/{len(TUM_SOZLUK)} kelime)
+        Serbest Kürsü • Görselli Toki Pona Edebiyat ve Kültür Dergisi • Bölüm #{hafiza['toplam_yazi'] + 1} • Sözlük Kapsamı: %{kapsam_yuzdesi} ({islenen_kelime_sayisi}/{len(TUM_SOZLUK)} kelime)
       </div>
     </div>
     """
@@ -520,9 +779,12 @@ def blogger_yayinla(makale, hafiza):
     )
     service = build("blogger", "v3", credentials=creds)
 
-    kat = makale["_secilen_kategori"]
+    secilen_stil = random.choice(GORSEL_TARZLARI)
+    kapak_url = gorsel_uret_ve_yukle(makale.get("kapak_gorsel_prompt", ""), secilen_stil, creds, etiket="kapak")
+    ara_sahne_url = gorsel_uret_ve_yukle(makale.get("ara_sahne_gorsel_prompt", ""), secilen_stil, creds, etiket="sahne2")
+
+    tur = makale["_secilen_tur"]
     grm = makale["_secilen_gramer"]
-    fmt = makale["_secilen_format"]
 
     for k in makale.get("_hedef_kelimeler", []):
         hafiza["kelime_frekansi"][k] = hafiza["kelime_frekansi"].get(k, 0) + 1
@@ -531,7 +793,7 @@ def blogger_yayinla(makale, hafiza):
         if kelime:
             hafiza["kelime_frekansi"][kelime] = hafiza["kelime_frekansi"].get(kelime, 0) + 1
 
-    html_govde = html_derle(makale, hafiza)
+    html_govde = html_derle(makale, hafiza, kapak_url, ara_sahne_url)
 
     post_body = {
         "kind": "blogger#post",
@@ -550,15 +812,15 @@ def blogger_yayinla(makale, hafiza):
     print(f"Başarıyla yayınlandı: {yayin_url}")
 
     hafiza["toplam_yazi"] += 1
-    hafiza["kategori_sayaclari"][kat] = hafiza["kategori_sayaclari"].get(kat, 0) + 1
+    hafiza["tur_sayaclari"][tur] = hafiza["tur_sayaclari"].get(tur, 0) + 1
     hafiza["gramer_sayaclari"][grm] = hafiza["gramer_sayaclari"].get(grm, 0) + 1
-    hafiza["format_sayaclari"][fmt] = hafiza["format_sayaclari"].get(fmt, 0) + 1
+    hafiza["son_bolum_ozeti"] = makale.get("bu_bolum_ozeti", "")
+    hafiza["gelecek_kanca"] = makale.get("gelecek_bolum_kancasi", "")
 
     hafiza["arsiv"].append({
         "no": hafiza["toplam_yazi"],
         "tarih": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
-        "kategori": kat,
-        "format": fmt,
+        "tur": tur,
         "gramer": grm,
         "baslik": makale["baslik"],
         "url": yayin_url

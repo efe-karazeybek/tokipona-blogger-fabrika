@@ -340,7 +340,6 @@ def gorsel_uret_ve_yukle(sahne_prompt, stil, creds, etiket="kapak", genislik=128
     tam_prompt = f"{sahne_prompt}, {stil}"
     gorsel_bytes = None
 
-    # 1. Önce Gemini Imagen ile üretmeyi dene
     anahtar = os.environ.get("GEMINI_API_KEY") or os.environ.get("GEMINI_API_KEY_2")
     if anahtar:
         try:
@@ -360,7 +359,6 @@ def gorsel_uret_ve_yukle(sahne_prompt, stil, creds, etiket="kapak", genislik=128
         except Exception as e:
             print(f"Imagen 3 atlandı ({etiket}): {e}")
 
-    # 2. Yedek olarak Pollinations Flux modelinden görsel indir
     if not gorsel_bytes:
         try:
             seed = random.randint(1000, 999999)
@@ -378,7 +376,6 @@ def gorsel_uret_ve_yukle(sahne_prompt, stil, creds, etiket="kapak", genislik=128
     if not gorsel_bytes:
         return None
 
-    # Blogger sunucusuna kalıcı yükle; olmazsa sıkıştırılmış Base64 kullan
     kalici_url = blogger_medyaya_yukle(gorsel_bytes, f"serbest_kursu_{etiket}_{int(time.time())}.jpg", creds)
     if kalici_url:
         return kalici_url
@@ -390,10 +387,15 @@ def hafiza_yukle():
     if os.path.exists(STATE_FILE):
         with open(STATE_FILE, "r", encoding="utf-8") as f:
             veri = json.load(f)
+            veri.setdefault("toplam_yazi", 0)
+            veri.setdefault("tur_sayaclari", {t: 0 for t in TUR_VE_ATMOSFERLER})
+            veri.setdefault("gramer_sayaclari", {g: 0 for g in ODAK_GRAMERLER})
+            veri.setdefault("kelime_frekansi", {})
             for w in TUM_SOZLUK:
-                veri.setdefault("kelime_frekansi", {}).setdefault(w, 0)
+                veri["kelime_frekansi"].setdefault(w, 0)
             veri.setdefault("son_bolum_ozeti", "")
             veri.setdefault("gelecek_kanca", "")
+            veri.setdefault("arsiv", [])
             return veri
     return {
         "toplam_yazi": 0,

@@ -1,5 +1,5 @@
 {
-  "toplam_yazi": 3,
+  "toplam_yazi": 4,
   "kategori_sayaclari": {
     "Günlük Yaşam ve Minimalizm Felsefesi": 0,
     "Doğa, Hava Durumu ve Mevsimler": 1,
@@ -21,7 +21,7 @@
     "'la' edatı ile koşul, zaman ve bağlam cümleleri": 0,
     "'seme' ve 'ala' (fiil + ala + fiil) ile soru sorma": 0,
     "Ön edatlar (tawa, lon, kepeken, tan, sama)": 0,
-    "Yardımcı fiiller (wile, ken, sona, kama, awen, lukin)": 0,
+    "Yardımcı fiiller (wile, ken, sona, kama, awen, lukin)": 1,
     "Sıfat sıralaması ve çok anlamlı kelimelerin bağlamı": 1
   },
   "format_sayaclari": {
@@ -100,10 +100,10 @@
     "nimi": 0,
     "noka": 0,
     "o": 0,
-    "olin": 0,
+    "olin": 2,
     "ona": 1,
     "open": 0,
-    "pakala": 0,
+    "pakala": 2,
     "pali": 1,
     "palisa": 0,
     "pan": 0,
@@ -116,7 +116,7 @@
     "poka": 0,
     "poki": 0,
     "pona": 1,
-    "pu": 0,
+    "pu": 2,
     "sama": 1,
     "seli": 0,
     "selo": 0,
@@ -127,7 +127,7 @@
     "sin": 3,
     "sina": 0,
     "sinpin": 0,
-    "sitelen": 0,
+    "sitelen": 2,
     "sona": 1,
     "soweli": 1,
     "suli": 0,
@@ -162,7 +162,7 @@
     "soko": 0,
     "meso": 0,
     "epiku": 2,
-    "kokosila": 0,
+    "kokosila": 2,
     "lanpan": 0,
     "n": 0,
     "misikeke": 2,
@@ -171,7 +171,7 @@
     "powe": 0,
     "apeja": 0,
     "pake": 0,
-    "po": 0,
+    "po": 2,
     "san": 0,
     "soto": 0,
     "teje": 0,
@@ -220,6 +220,23 @@
       "gramer": "Sıfat sıralaması ve çok anlamlı kelimelerin bağlamı",
       "baslik": "Serbest Kürsü 3: tawa lon ma ante - Seyahat, Macera ve Gramer Kuralları",
       "url": "https://serbestkursunet.blogspot.com/2026/12/serbest-kursu-3-tawa-lon-ma-ante.html"
+    },
+    {
+      "no": 4,
+      "tarih": "2026-12-04",
+      "tur": "Bilim Kurgu ve Yıldızlararası Yolculuk Öyküsü (3 Sahneden Oluşan Atmosferik Bilim Kurgu)",
+      "gramer": "Yardımcı fiiller (wile, ken, sona, kama, awen, lukin)",
+      "baslik": "Serbest Kürsü 4: jan Sona en jan Keli - Yıldızlararası Yolculuk ve Antik Glifler",
+      "url": "https://serbestkursunet.blogspot.com/2026/12/serbest-kursu-4-jan-sona-en-jan-keli.html"
     }
-  ]
+  ],
+  "tur_sayaclari": {
+    "Gizem ve Keşif Hikayesi (3 Sahneden Oluşan Soluksuz Anlatı)": 0,
+    "Bilim Kurgu ve Yıldızlararası Yolculuk Öyküsü (3 Sahneden Oluşan Atmosferik Bilim Kurgu)": 1,
+    "Doğa, Büyülü Gerçekçilik ve Masalsı Fabl (3 Sahneden Oluşan Derinlikli Masal)": 0,
+    "Felsefi Yolculuk ve İnsan Psikolojisi Hikayesi (3 Sahneden Oluşan Düşündürücü Anlatı)": 0,
+    "Günlük Yaşam, Zanaat ve Gizli Şehir Efsanesi (3 Sahneden Oluşan Sıcak Hikaye)": 0
+  },
+  "son_bolum_ozeti": "jan Sona ve jan Keli yüksek dağ gözlemevinde antik glifleri çözerek yıldızlararası yolculuğun kapılarını araladılar. Yardımcı fiiller ve yeni kelimelerle evrenin sırları aydınlandı.",
+  "gelecek_kanca": "Gözlemevinin altındaki derin mağaradan gelen o garip ses neydi? 5. bölümde antik kapının arkasındaki sır perdesi aralanıyor."
 }

@@ -36,6 +36,13 @@ GENISLETILMIS_KELIMELER = [
 
 TUM_SOZLUK = PU_KELIMELER + GENISLETILMIS_KELIMELER
 
+# Sırayla denenecek güncel modeller (biri 404 veya 503 verirse anında diğerine geçer)
+MODELLER = [
+    "gemini-3.5-flash-lite",
+    "gemini-3-flash-preview",
+    "gemini-2.5-flash-lite"
+]
+
 KONU_KATEGORILERI = [
     "Günlük Yaşam ve Minimalizm Felsefesi",
     "Doğa, Hava Durumu ve Mevsimler",
@@ -142,20 +149,24 @@ def gemini_cagir(prompt, json_modu=True):
     son_hata = None
     for anahtar in anahtarlar:
         client = genai.Client(api_key=anahtar)
-        for deneme in range(3):
-            try:
-                config = {"response_mime_type": "application/json"} if json_modu else {}
-                response = client.models.generate_content(
-                    model="gemini-2.5-flash",
-                    contents=prompt,
-                    config=config
-                )
-                return response.text
-            except Exception as e:
-                son_hata = e
-                print(f"API deneme {deneme+1} hatası: {e}")
-                time.sleep(15)
-    raise RuntimeError(f"Tüm API anahtarları başarısız oldu: {son_hata}")
+        for model_adi in MODELLER:
+            for deneme in range(2):
+                try:
+                    config = {"response_mime_type": "application/json"} if json_modu else {}
+                    response = client.models.generate_content(
+                        model=model_adi,
+                        contents=prompt,
+                        config=config
+                    )
+                    print(f"Başarılı üretim -> Model: {model_adi}")
+                    return response.text
+                except Exception as e:
+                    son_hata = e
+                    print(f"[{model_adi}] Deneme {deneme+1} hatası: {e}")
+                    if "404" in str(e) or "NOT_FOUND" in str(e):
+                        break  # Bu model kaldırılmışsa vakit kaybetmeden sonraki modele geç
+                    time.sleep(10)
+    raise RuntimeError(f"Tüm model ve API anahtarları başarısız oldu: {son_hata}")
 
 def makale_uret_ve_denetle(hafiza):
     kategori = en_az_islenen_sec(hafiza["kategori_sayaclari"], KONU_KATEGORILERI)

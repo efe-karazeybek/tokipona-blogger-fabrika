@@ -1,9 +1,9 @@
 {
-  "toplam_yazi": 1,
+  "toplam_yazi": 2,
   "kategori_sayaclari": {
     "Günlük Yaşam ve Minimalizm Felsefesi": 0,
     "Doğa, Hava Durumu ve Mevsimler": 1,
-    "Yemek Kültürü ve Mutfak Sohbetleri": 0,
+    "Yemek Kültürü ve Mutfak Sohbetleri": 1,
     "Bilim, Uzay ve Teknoloji Kavramları": 0,
     "Seyahat, Yolculuk ve Yeni Yerler Keşfetmek": 0,
     "Duygular, İnsan İlişkileri ve Empati": 0,
@@ -17,7 +17,7 @@
   "gramer_sayaclari": {
     "'li' edatı ile yüklem kurma ve çoklu yüklemler": 1,
     "'e' edatı ile geçişli fiiller ve nesne kullanımı": 0,
-    "'pi' edatı ile tamlama gruplama": 0,
+    "'pi' edatı ile tamlama gruplama": 1,
     "'la' edatı ile koşul, zaman ve bağlam cümleleri": 0,
     "'seme' ve 'ala' (fiil + ala + fiil) ile soru sorma": 0,
     "Ön edatlar (tawa, lon, kepeken, tan, sama)": 0,
@@ -27,7 +27,7 @@
   "format_sayaclari": {
     "İki Kişilik Günlük Diyalog (Soru-Cevap Akışlı)": 1,
     "Kısa Öğretici Hikaye / Fabl": 0,
-    "Minimalist Felsefe ve Düşünce Denemesi": 0,
+    "Minimalist Felsefe ve Düşünce Denemesi": 1,
     "Pratik Durum Rehberi ve Örnek Cümle Kalıpları": 0
   },
   "kelime_frekansi": {
@@ -64,7 +64,7 @@
     "kule": 0,
     "kulupu": 0,
     "kute": 0,
-    "la": 0,
+    "la": 2,
     "lape": 0,
     "laso": 0,
     "lawa": 0,
@@ -85,7 +85,7 @@
     "meli": 0,
     "mi": 0,
     "mije": 0,
-    "moku": 0,
+    "moku": 1,
     "moli": 0,
     "monsi": 0,
     "mu": 0,
@@ -108,7 +108,7 @@
     "palisa": 0,
     "pan": 0,
     "pana": 0,
-    "pi": 2,
+    "pi": 3,
     "pilin": 0,
     "pimeja": 2,
     "pini": 0,
@@ -124,7 +124,7 @@
     "sewi": 0,
     "sijelo": 0,
     "sike": 0,
-    "sin": 0,
+    "sin": 2,
     "sina": 0,
     "sinpin": 0,
     "sitelen": 0,
@@ -142,7 +142,7 @@
     "toki": 0,
     "tomo": 0,
     "tu": 0,
-    "unpa": 0,
+    "unpa": 2,
     "uta": 0,
     "utala": 0,
     "walo": 0,
@@ -184,9 +184,9 @@
     "mulapisu": 0,
     "pata": 0,
     "peto": 0,
-    "polinpin": 0,
+    "polinpin": 2,
     "samu": 0,
-    "taki": 0,
+    "taki": 2,
     "te": 2,
     "to": 0,
     "usawi": 0,
@@ -202,6 +202,15 @@
       "gramer": "'li' edatı ile yüklem kurma ve çoklu yüklemler",
       "baslik": "Serbest Kürsü 1: Pimeja en Epiku - Doğa ve Hava Durumu",
       "url": "https://serbestkursunet.blogspot.com/2026/12/serbest-kursu-1-pimeja-en-epiku-doga-ve.html"
+    },
+    {
+      "no": 2,
+      "tarih": "2026-12-04",
+      "kategori": "Yemek Kültürü ve Mutfak Sohbetleri",
+      "format": "Minimalist Felsefe ve Düşünce Denemesi",
+      "gramer": "'pi' edatı ile tamlama gruplama",
+      "baslik": "Serbest Kürsü 2: Moku pi toki pona - Yemek, Dil ve Anlam",
+      "url": "https://serbestkursunet.blogspot.com/2026/12/serbest-kursu-2-moku-pi-toki-pona-yemek.html"
     }
   ]
 }

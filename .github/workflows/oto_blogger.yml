@@ -1,0 +1,43 @@
+name: Toki Pona Blogger 7/24 Fabrika
+
+on:
+  schedule:
+    - cron: '0 7 * * *'   # Türkiye saati 10:00
+    - cron: '0 17 * * *'  # Türkiye saati 20:00
+  workflow_dispatch:      # Tek tuşla anında test üretimi için
+
+permissions:
+  contents: write
+
+jobs:
+  uretim-hatti:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Depoyu Cek
+        uses: actions/checkout@v4
+
+      - name: Python Kur
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Kutuphaneleri Yukle
+        run: pip install -r requirements.txt
+
+      - name: Makale Uret, Denetle ve Yayinla
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          BLOGGER_BLOG_ID: ${{ secrets.BLOGGER_BLOG_ID }}
+          BLOGGER_CLIENT_ID: ${{ secrets.BLOGGER_CLIENT_ID }}
+          BLOGGER_CLIENT_SECRET: ${{ secrets.BLOGGER_CLIENT_SECRET }}
+          BLOGGER_REFRESH_TOKEN: ${{ secrets.BLOGGER_REFRESH_TOKEN }}
+        run: python fabrika.py
+
+      - name: Hafiza Durumunu Kaydet
+        run: |
+          git config --local user.email "bot@github.com"
+          git config --local user.name "Blogger Fabrika Bot"
+          git add hafiza_durumu.json
+          git diff --quiet && git diff --staged --quiet || git commit -m "Yeni bolum ve hafiza kaydi eklendi"
+          git push

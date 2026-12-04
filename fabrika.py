@@ -1,10 +1,22 @@
 import os
+import sys
+import subprocess
 import re
 import json
+import base64
 import random
 import time
 import urllib.request
 from datetime import datetime, timezone
+
+try:
+    from fontTools.ttLib import TTFont
+    from fontTools.pens.svgPathPen import SVGPathPen
+except ImportError:
+    subprocess.check_call([sys.executable, "-m", "pip", "install", "-q", "fonttools"])
+    from fontTools.ttLib import TTFont
+    from fontTools.pens.svgPathPen import SVGPathPen
+
 from google import genai
 from google.oauth2.credentials import Credentials
 from googleapiclient.discovery import build
@@ -38,7 +50,34 @@ GENISLETILMIS_KELIMELER = [
 
 TUM_SOZLUK = PU_KELIMELER + GENISLETILMIS_KELIMELER
 
-# Sırayla denenecek güncel modeller
+# UCSUR Resmi Sitelen Pona Unicode Kod Noktaları
+UCSUR_KODLARI = {
+    "a": 0xF1900, "akesi": 0xF1901, "ala": 0xF1902, "alasa": 0xF1903, "ale": 0xF1904, "ali": 0xF1904,
+    "anpa": 0xF1905, "ante": 0xF1906, "anu": 0xF1907, "awen": 0xF1908, "e": 0xF1909, "en": 0xF190A,
+    "esun": 0xF190B, "ijo": 0xF190C, "ike": 0xF190D, "ilo": 0xF190E, "insa": 0xF190F, "jaki": 0xF1910,
+    "jan": 0xF1911, "jelo": 0xF1912, "jo": 0xF1913, "kala": 0xF1914, "kalama": 0xF1915, "kama": 0xF1916,
+    "kasi": 0xF1917, "ken": 0xF1918, "kepeken": 0xF1919, "kili": 0xF191A, "kiwen": 0xF191B, "ko": 0xF191C,
+    "kon": 0xF191D, "kule": 0xF191E, "kulupu": 0xF191F, "kute": 0xF1920, "la": 0xF1921, "lape": 0xF1922,
+    "laso": 0xF1923, "lawa": 0xF1924, "len": 0xF1925, "lete": 0xF1926, "li": 0xF1927, "lili": 0xF1928,
+    "linja": 0xF1929, "lipu": 0xF192A, "loje": 0xF192B, "lon": 0xF192C, "luka": 0xF192D, "lukin": 0xF192E,
+    "lupa": 0xF192F, "ma": 0xF1930, "mama": 0xF1931, "mani": 0xF1932, "meli": 0xF1933, "mi": 0xF1934,
+    "mije": 0xF1935, "moku": 0xF1936, "moli": 0xF1937, "monsi": 0xF1938, "mu": 0xF1939, "mun": 0xF193A,
+    "musi": 0xF193B, "mute": 0xF193C, "nanpa": 0xF193D, "nasa": 0xF193E, "nasin": 0xF193F, "nena": 0xF1940,
+    "ni": 0xF1941, "nimi": 0xF1942, "noka": 0xF1943, "o": 0xF1944, "olin": 0xF1945, "ona": 0xF1946,
+    "open": 0xF1947, "pakala": 0xF1948, "pali": 0xF1949, "palisa": 0xF194A, "pan": 0xF194B, "pana": 0xF194C,
+    "pi": 0xF194D, "pilin": 0xF194E, "pimeja": 0xF194F, "pini": 0xF1950, "pipi": 0xF1951, "poka": 0xF1952,
+    "poki": 0xF1953, "pona": 0xF1954, "pu": 0xF1955, "sama": 0xF1956, "seli": 0xF1957, "selo": 0xF1958,
+    "seme": 0xF1959, "sewi": 0xF195A, "sijelo": 0xF195B, "sike": 0xF195C, "sin": 0xF195D, "sina": 0xF195E,
+    "sinpin": 0xF195F, "sitelen": 0xF1960, "sona": 0xF1961, "soweli": 0xF1962, "suli": 0xF1963, "suno": 0xF1964,
+    "supa": 0xF1965, "suwi": 0xF1966, "tan": 0xF1967, "taso": 0xF1968, "tawa": 0xF1969, "telo": 0xF196A,
+    "tenpo": 0xF196B, "toki": 0xF196C, "tomo": 0xF196D, "tu": 0xF196E, "unpa": 0xF196F, "uta": 0xF1970,
+    "utala": 0xF1971, "walo": 0xF1972, "wan": 0xF1973, "waso": 0xF1974, "wawa": 0xF1975, "weka": 0xF1976,
+    "wile": 0xF1977, "namako": 0xF1978, "kin": 0xF1979, "oko": 0xF197A, "kipisi": 0xF197B, "leko": 0xF197C,
+    "monsuta": 0xF197D, "tonsi": 0xF197E, "jasima": 0xF197F, "kijetesantakalu": 0xF1980, "soko": 0xF1981,
+    "meso": 0xF1982, "epiku": 0xF1983, "kokosila": 0xF1984, "lanpan": 0xF1985, "n": 0xF1986,
+    "misikeke": 0xF1987, "ku": 0xF1988, "pake": 0xF19A0, "apeja": 0xF19A1, "majuna": 0xF19A2, "powe": 0xF19A3
+}
+
 MODELLER = [
     "gemini-3.5-flash-lite",
     "gemini-3-flash-preview",
@@ -79,7 +118,9 @@ ODAK_GRAMERLER = [
 ]
 
 STATE_FILE = "hafiza_durumu.json"
-SVG_CACHE = {}
+FONT_FILE = "sitelen_pona.ttf"
+SVG_URI_CACHE = {}
+_TTFONT = None
 
 BLOG_STIL_SABLONU = """
 <style>
@@ -89,12 +130,11 @@ BLOG_STIL_SABLONU = """
   .sk-rozet-mor { background: #f3e8ff; color: #6b21a8; }
   .sk-rozet-yesil { background: #dcfce7; color: #15803d; }
   .sk-kart { background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #0284c7; padding: 16px 20px; margin: 16px 0; border-radius: 8px; }
-  .sk-sitelen { display: flex; flex-direction: column; gap: 12px; color: #0f172a; }
+  .sk-sitelen { display: flex; flex-direction: column; gap: 14px; color: #0f172a; }
   .sk-sp-satir { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-height: 36px; }
-  .sk-sp-glif { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; vertical-align: middle; }
-  .sk-sp-glif svg { width: 32px; height: 32px; display: block; color: #0f172a; }
+  .sk-sp-img { display: inline-block; vertical-align: middle; border: none !important; background: transparent !important; padding: 0 !important; margin: 0 !important; box-shadow: none !important; }
   .sk-sp-kartus { display: inline-flex; align-items: center; gap: 3px; border: 2px solid #0f172a; border-radius: 10px; padding: 2px 7px; margin: 0 2px; background: #ffffff; }
-  .sk-sp-kelime-yedek { font-family: monospace; font-size: 0.95em; font-weight: 700; padding: 2px 6px; background: #e2e8f0; border-radius: 4px; color: #0f172a; }
+  .sk-sp-kelime-yedek { font-family: monospace; font-size: 0.92em; font-weight: 700; padding: 2px 6px; background: #e2e8f0; border-radius: 4px; color: #0f172a; }
   .sk-latin { font-size: 1.08em; font-weight: 500; color: #1e293b; }
   .sk-tablo { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.95em; }
   .sk-tablo th { background: #0284c7; color: #ffffff; text-align: left; padding: 10px; }
@@ -111,43 +151,89 @@ BLOG_STIL_SABLONU = """
 </style>
 """
 
-def sitelen_svg_getir(kelime):
-    k = kelime.strip().lower()
-    if k == "ale":
-        k = "ali" if "ali" in SVG_CACHE else "ale"
-    if k in SVG_CACHE:
-        return SVG_CACHE[k]
+def font_yukle():
+    global _TTFONT
+    if _TTFONT is not None:
+        return _TTFONT
 
-    aday_dosyalar = [k]
-    if k == "ale":
-        aday_dosyalar.append("ali")
-    elif k == "ali":
-        aday_dosyalar.append("ale")
+    if not os.path.exists(FONT_FILE):
+        font_urlleri = [
+            "https://github.com/kreativekorp/open-relay/raw/master/FairfaxHD/FairfaxHD.ttf",
+            "https://github.com/ETBCOR/nasin-nanpa/raw/main/versions/nasin-nanpa-4.0.2.otf",
+            "https://github.com/ETBCOR/nasin-nanpa/raw/main/versions/nasin-nanpa-3.1.0.otf",
+            "https://github.com/janSame/linja-pona/raw/master/linja-pona-4.9.otf"
+        ]
+        for u in font_urlleri:
+            try:
+                req = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"})
+                with urllib.request.urlopen(req, timeout=20) as resp:
+                    veri = resp.read()
+                    if len(veri) > 10000:
+                        with open(FONT_FILE, "wb") as f:
+                            f.write(veri)
+                        print(f"Sitelen Pona fontu indirildi: {u}")
+                        break
+            except Exception as e:
+                print(f"Font indirme denemesi başarısız ({u}): {e}")
 
-    for ad in aday_dosyalar:
-        url = f"https://raw.githubusercontent.com/lipu-linku/sona/main/words/svg/{ad}.svg"
+    if os.path.exists(FONT_FILE):
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-            with urllib.request.urlopen(req, timeout=8) as resp:
-                svg = resp.read().decode("utf-8")
-                svg = re.sub(r'<\?xml.*?\?>', '', svg).strip()
-                svg = re.sub(r'\s(width|height)="[^"]*"', '', svg)
-                if 'viewBox' not in svg:
-                    svg = svg.replace('<svg', '<svg viewBox="0 0 100 100"', 1)
-                svg = svg.replace('fill="#000000"', 'fill="currentColor"').replace('fill="#000"', 'fill="currentColor"')
-                svg = svg.replace('stroke="#000000"', 'stroke="currentColor"').replace('stroke="#000"', 'stroke="currentColor"')
-                SVG_CACHE[k] = svg
-                return svg
-        except Exception:
-            continue
+            _TTFONT = TTFont(FONT_FILE)
+        except Exception as e:
+            print(f"Font okuma hatası: {e}")
+    return _TTFONT
 
-    SVG_CACHE[k] = None
-    return None
+def sitelen_data_uri_getir(kelime):
+    k = kelime.strip().lower()
+    if k in SVG_URI_CACHE:
+        return SVG_URI_CACHE[k]
+
+    font = font_yukle()
+    kod_noktasi = UCSUR_KODLARI.get(k)
+    if font is None or kod_noktasi is None:
+        SVG_URI_CACHE[k] = None
+        return None
+
+    try:
+        cmap = font.getBestCmap()
+        glif_adi = cmap.get(kod_noktasi)
+        if not glif_adi:
+            SVG_URI_CACHE[k] = None
+            return None
+
+        glif_seti = font.getGlyphSet()
+        pen = SVGPathPen(glif_seti)
+        glif_seti[glif_adi].draw(pen)
+        d = pen.getCommands()
+        if not d:
+            SVG_URI_CACHE[k] = None
+            return None
+
+        upm = font["head"].unitsPerEm
+        ascender = font["OS/2"].sTypoAscender if "OS/2" in font else int(upm * 0.8)
+        descender = font["OS/2"].sTypoDescender if "OS/2" in font else -int(upm * 0.2)
+        yukseklik = ascender - descender
+        genislik = font["hmtx"][glif_adi][0] or upm
+
+        svg = (
+            f'<svg viewBox="0 0 {genislik} {yukseklik}" xmlns="http://www.w3.org/2000/svg">'
+            f'<g transform="translate(0,{ascender}) scale(1,-1)">'
+            f'<path d="{d}" fill="#0f172a"/>'
+            f'</g></svg>'
+        )
+        b64 = base64.b64encode(svg.encode("utf-8")).decode("ascii")
+        uri = f"data:image/svg+xml;base64,{b64}"
+        SVG_URI_CACHE[k] = uri
+        return uri
+    except Exception as e:
+        print(f"Glif çizim hatası ({k}): {e}")
+        SVG_URI_CACHE[k] = None
+        return None
 
 def kelimeyi_glif_html_yap(kelime, boyut=32):
-    svg = sitelen_svg_getir(kelime)
-    if svg:
-        return f'<span class="sk-sp-glif" title="{kelime}" style="width:{boyut+2}px;height:{boyut+2}px;">{svg}</span>'
+    uri = sitelen_data_uri_getir(kelime)
+    if uri:
+        return f'<img class="sk-sp-img" src="{uri}" alt="{kelime}" title="{kelime}" width="{boyut}" height="{boyut}" style="width:{boyut}px;height:{boyut}px;" />'
     return f'<span class="sk-sp-kelime-yedek">{kelime}</span>'
 
 def sitelen_pona_svg_derle(ascii_metin):
@@ -158,7 +244,6 @@ def sitelen_pona_svg_derle(ascii_metin):
         satir = satir.strip()
         if not satir:
             continue
-        # Köşeli parantez içindeki özel isim kartuşlarını ([t e l i]) ve normal kelimeleri ayır
         tokenlar = re.findall(r'\[[^\]]+\]|[a-zA-Z]+', satir)
         satir_oge_html = []
         for tok in tokenlar:
@@ -260,8 +345,8 @@ def makale_uret_ve_denetle(hafiza):
     1. Toki Pona (pu + nimi ku suli + Linku yaygın nimi sin) dilbilgisine %100 sadık kal. Özel isimler dışında büyük harf kullanma.
     2. Verilen 5 hedef kelimenin TAMAMINI metinde doğal ve doğru dilbilgisiyle kullan.
     3. Diyalog formatı seçildiyse konuşmacıları 'jan A:' ve 'jan B:' şeklinde ayır.
-    4. 'sitelen_pona_ascii' alanına Toki Pona metninin tamamını SADECE küçük harflerle, noktalama işareti OLMADAN yaz (satır başları için <br> kullan, özel isim varsa [t e l i] gibi köşeli parantez içinde her harf için bir Toki Pona kelimesi gelecek şekilde yaz: örneğin A -> [a], B -> [b] yerine [a] veya [t e l i] gibi gerçek Toki Pona kelimeleriyle kartuş oluştur; 'jan A:' diyalog etiketlerini sitelen pona kutusunda [a] yerine doğrudan 'jan a' veya sadece konuşma metni olarak yaz).
-    5. 'sozluk_ve_gramer' tablosunda SADECE metinde bizzat geçen kelimeleri (özellikle 5 hedef kelimeyi) açıkla; metinde hiç geçmeyen bir kelimeyi tabloya koyma. 'katman' alanına klasik 120 kelimedeyse 'pu', dışındaysa 'nimi ku / sin' yaz.
+    4. 'sitelen_pona_ascii' alanına Toki Pona metninin tamamını SADECE küçük harflerle, noktalama işareti OLMADAN yaz (satır başları için <br> kullan, özel isim varsa [t e l i] gibi köşeli parantez içinde her harf için geçerli bir Toki Pona kelimesi kullan).
+    5. 'sozluk_ve_gramer' tablosunda SADECE metinde bizzat geçen kelimeleri açıkla; metinde hiç geçmeyen bir kelimeyi tabloya koyma. 'katman' alanına klasik 120 kelimedeyse 'pu', dışındaysa 'nimi ku / sin' yaz.
     6. 'mini_test' bölümünde 3 adet öğretici, çeldiricileri mantıklı çoktan seçmeli soru üret.
 
     SADECE aşağıdaki JSON şemasını döndür:
@@ -294,7 +379,7 @@ def makale_uret_ve_denetle(hafiza):
     Sen titiz bir Toki Pona (pu + ku + Linku sözlüğü) baş editörü ve sitelen pona kalite kontrol uzmanısın.
     Aşağıdaki JSON taslağını denetle ve hataları sessizce düzelt:
     1. Toki Pona metninde eksik 'li' veya 'e' edatı, yanlış 'pi' kullanımı veya cümle dizilimi hatası varsa düzelt. Hedef kelimelerin ({hedef_kelimeler}) hepsinin metinde geçtiğinden emin ol.
-    2. 'sitelen_pona_ascii' alanında nokta, virgül, soru işareti, ünlem, iki nokta veya büyük harf kalmışsa hepsini temizle. Kartuş [...] içinde sadece geçerli Toki Pona kelimeleri bulunsun (tek başına 'b', 'c', 'd' gibi harfler olmasın).
+    2. 'sitelen_pona_ascii' alanında nokta, virgül, soru işareti, ünlem, iki nokta veya büyük harf kalmışsa hepsini temizle. Kartuş [...] içinde sadece geçerli Toki Pona kelimeleri bulunsun.
     3. 'sozluk_ve_gramer' tablosunda metinde geçmeyen herhangi bir kelime varsa çıkar.
     4. 'mini_test' içindeki 'dogru_cevap' alanının 'secenekler' listesindeki şıklardan biriyle birebir aynı olduğunu doğrula.
     5. Türkçe anlatım bozukluklarını akıcı hale getir.

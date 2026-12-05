@@ -1,5 +1,5 @@
 {
-  "toplam_yazi": 5,
+  "toplam_yazi": 6,
   "kategori_sayaclari": {
     "Günlük Yaşam ve Minimalizm Felsefesi": 0,
     "Doğa, Hava Durumu ve Mevsimler": 1,
@@ -20,7 +20,7 @@
     "'pi' edatı ile tamlama gruplama": 1,
     "'la' edatı ile koşul, zaman ve bağlam cümleleri": 0,
     "'seme' ve 'ala' (fiil + ala + fiil) ile soru sorma": 1,
-    "Ön edatlar (tawa, lon, kepeken, tan, sama)": 0,
+    "Ön edatlar (tawa, lon, kepeken, tan, sama)": 1,
     "Yardımcı fiiller (wile, ken, sona, kama, awen, lukin)": 1,
     "Sıfat sıralaması ve çok anlamlı kelimelerin bağlamı": 1
   },
@@ -46,8 +46,8 @@
     "ijo": 1,
     "ike": 1,
     "ilo": 0,
-    "insa": 0,
-    "jaki": 0,
+    "insa": 2,
+    "jaki": 2,
     "jan": 1,
     "jelo": 0,
     "jo": 1,
@@ -69,13 +69,13 @@
     "laso": 0,
     "lawa": 0,
     "len": 0,
-    "lete": 0,
-    "li": 0,
+    "lete": 2,
+    "li": 2,
     "lili": 0,
     "linja": 0,
     "lipu": 0,
     "loje": 0,
-    "lon": 0,
+    "lon": 1,
     "luka": 0,
     "lukin": 1,
     "lupa": 0,
@@ -136,7 +136,7 @@
     "suwi": 0,
     "tan": 1,
     "taso": 1,
-    "tawa": 1,
+    "tawa": 2,
     "telo": 0,
     "tenpo": 1,
     "toki": 0,
@@ -167,7 +167,7 @@
     "n": 0,
     "misikeke": 2,
     "ku": 0,
-    "majuna": 0,
+    "majuna": 2,
     "powe": 0,
     "apeja": 0,
     "pake": 0,
@@ -188,7 +188,7 @@
     "samu": 0,
     "taki": 2,
     "te": 2,
-    "to": 0,
+    "to": 2,
     "usawi": 0,
     "wekama": 0,
     "yupekosi": 0
@@ -236,15 +236,23 @@
       "gramer": "'seme' ve 'ala' (fiil + ala + fiil) ile soru sorma",
       "baslik": "Serbest Kürsü 5: jan Sona en soweli Pona - Magara Sirlari en Antik Kapi",
       "url": "https://serbestkursunet.blogspot.com/2026/12/serbest-kursu-5-jan-sona-en-soweli-pona.html"
+    },
+    {
+      "no": 6,
+      "tarih": "2026-12-05",
+      "tur": "Doğa, Büyülü Gerçekçilik ve Masalsı Fabl (3 Sahneden Oluşan Derinlikli Masal)",
+      "gramer": "Ön edatlar (tawa, lon, kepeken, tan, sama)",
+      "baslik": "Serbest Kürsü 6: jan Keli en jan Tawa - Ma Majuna en Tawa loninsa",
+      "url": "https://tokiponalilimusi.blogspot.com/2026/12/serbest-kursu-6-jan-keli-en-jan-tawa-ma.html"
     }
   ],
   "tur_sayaclari": {
     "Gizem ve Keşif Hikayesi (3 Sahneden Oluşan Soluksuz Anlatı)": 1,
     "Bilim Kurgu ve Yıldızlararası Yolculuk Öyküsü (3 Sahneden Oluşan Atmosferik Bilim Kurgu)": 1,
-    "Doğa, Büyülü Gerçekçilik ve Masalsı Fabl (3 Sahneden Oluşan Derinlikli Masal)": 0,
+    "Doğa, Büyülü Gerçekçilik ve Masalsı Fabl (3 Sahneden Oluşan Derinlikli Masal)": 1,
     "Felsefi Yolculuk ve İnsan Psikolojisi Hikayesi (3 Sahneden Oluşan Düşündürücü Anlatı)": 0,
     "Günlük Yaşam, Zanaat ve Gizli Şehir Efsanesi (3 Sahneden Oluşan Sıcak Hikaye)": 0
   },
-  "son_bolum_ozeti": "jan Sona ve soweli Pona mağaradaki antik kapının sırrını çözerek yeni bir evrene adım attılar. 'seme' ve 'fiil + ala + fiil' yapılarıyla soru sorma sanatı keşfedildi.",
-  "gelecek_kanca": "Antik kapının arkasındaki gizemli ışık süzülmesi, jan Sona'yı hangi bilinmeyene sürüklüyor? 6. bölümde evrenin ötesindeki sırlar çözülüyor."
+  "son_bolum_ozeti": "jan Keli ve jan Tawa ön edatları kullanarak soğuk diyarın ve antik kalıntıların sırlarını çözdü. İçsel bir yolculukla yeni sözler ve pusula keşfedildi.",
+  "gelecek_kanca": "Antik pusulanın gösterdiği gizemli ışık onları hangi boyutsuz kapıya götürecek? 7. bölümde evrenin sınırları yeniden çiziliyor."
 }

@@ -1,5 +1,5 @@
 {
-  "toplam_yazi": 8,
+  "toplam_yazi": 9,
   "kategori_sayaclari": {
     "Günlük Yaşam ve Minimalizm Felsefesi": 0,
     "Doğa, Hava Durumu ve Mevsimler": 1,
@@ -19,7 +19,7 @@
     "'e' edatı ile geçişli fiiller ve nesne kullanımı": 1,
     "'pi' edatı ile tamlama gruplama": 1,
     "'la' edatı ile koşul, zaman ve bağlam cümleleri": 1,
-    "'seme' ve 'ala' (fiil + ala + fiil) ile soru sorma": 1,
+    "'seme' ve 'ala' (fiil + ala + fiil) ile soru sorma": 2,
     "Ön edatlar (tawa, lon, kepeken, tan, sama)": 1,
     "Yardımcı fiiller (wile, ken, sona, kama, awen, lukin)": 1,
     "Sıfat sıralaması ve çok anlamlı kelimelerin bağlamı": 1
@@ -33,7 +33,7 @@
   "kelime_frekansi": {
     "a": 2,
     "akesi": 0,
-    "ala": 0,
+    "ala": 1,
     "alasa": 0,
     "ale": 1,
     "anpa": 2,
@@ -80,13 +80,13 @@
     "lukin": 1,
     "lupa": 0,
     "ma": 1,
-    "mama": 0,
+    "mama": 2,
     "mani": 0,
     "meli": 0,
     "mi": 1,
     "mije": 2,
     "moku": 2,
-    "moli": 0,
+    "moli": 2,
     "monsi": 0,
     "mu": 2,
     "mun": 0,
@@ -95,7 +95,7 @@
     "nanpa": 2,
     "nasa": 0,
     "nasin": 1,
-    "nena": 0,
+    "nena": 2,
     "ni": 1,
     "nimi": 2,
     "noka": 0,
@@ -120,7 +120,7 @@
     "sama": 1,
     "seli": 2,
     "selo": 0,
-    "seme": 0,
+    "seme": 1,
     "sewi": 0,
     "sijelo": 1,
     "sike": 0,
@@ -131,7 +131,7 @@
     "sona": 1,
     "soweli": 2,
     "suli": 0,
-    "suno": 0,
+    "suno": 2,
     "supa": 0,
     "suwi": 0,
     "tan": 1,
@@ -182,14 +182,14 @@
     "oke": 0,
     "kapesi": 2,
     "mulapisu": 2,
-    "pata": 0,
+    "pata": 1,
     "peto": 0,
     "polinpin": 2,
     "samu": 0,
     "taki": 2,
     "te": 2,
     "to": 2,
-    "usawi": 0,
+    "usawi": 2,
     "wekama": 0,
     "yupekosi": 0
   },
@@ -260,6 +260,14 @@
       "gramer": "'la' edatı ile koşul, zaman ve bağlam cümleleri",
       "baslik": "Serbest Kürsü 8: jan Tawa en soweli Pona - tenpo la pini ala",
       "url": "https://tokiponalilimusi.blogspot.com/2026/12/serbest-kursu-8-jan-tawa-en-soweli-pona.html"
+    },
+    {
+      "no": 9,
+      "tarih": "2026-12-06",
+      "tur": "Günlük Yaşam, Zanaat ve Gizli Şehir Efsanesi (3 Sahneden Oluşan Sıcak Hikaye)",
+      "gramer": "'seme' ve 'ala' (fiil + ala + fiil) ile soru sorma",
+      "baslik": "Serbest Kürsü 9: [tawa awen wawa a] en [lukin unpa pali a] - Zanaat, Gizli Şehir ve Soru Sorma Sanatı",
+      "url": "https://tokiponalilimusi.blogspot.com/2026/12/serbest-kursu-9-tawa-awen-wawa-en-lukin.html"
     }
   ],
   "tur_sayaclari": {
@@ -267,8 +275,8 @@
     "Bilim Kurgu ve Yıldızlararası Yolculuk Öyküsü (3 Sahneden Oluşan Atmosferik Bilim Kurgu)": 1,
     "Doğa, Büyülü Gerçekçilik ve Masalsı Fabl (3 Sahneden Oluşan Derinlikli Masal)": 1,
     "Felsefi Yolculuk ve İnsan Psikolojisi Hikayesi (3 Sahneden Oluşan Düşündürücü Anlatı)": 1,
-    "Günlük Yaşam, Zanaat ve Gizli Şehir Efsanesi (3 Sahneden Oluşan Sıcak Hikaye)": 1
+    "Günlük Yaşam, Zanaat ve Gizli Şehir Efsanesi (3 Sahneden Oluşan Sıcak Hikaye)": 2
   },
-  "son_bolum_ozeti": "jan Tawa ve soweli Pona zamanın büküldüğü yeni diyarda gizemli sesler ve çizgilerle karşılaştılar. 'la' edatı yardımıyla evrenin derinliklerindeki sırları keşfetmeye başladılar.",
-  "gelecek_kanca": "Gelecek bölümde zaman tamamen duracak ve gizemli kapının ardındaki asıl sır açığa çıkacak. 9. bölümde hangi unutulmuş kelime tüm evreni değiştirecek?"
+  "son_bolum_ozeti": "jan Tawa ve kala Lupa derin mağaralarda nena dağları ile usawi sihirlerinin sırrını aradı. 'seme' ve 'ala' yapıları ile zamanın ötesindeki sorular sormaya başladılar.",
+  "gelecek_kanca": "Zaman tamamen durdu ve gizemli kapının ardındaki asıl sır açığa çıktı. 10. bölümde evreni değiştirecek o son kelime yankılanacak."
 }

@@ -1,5 +1,5 @@
 {
-  "toplam_yazi": 9,
+  "toplam_yazi": 10,
   "kategori_sayaclari": {
     "Günlük Yaşam ve Minimalizm Felsefesi": 0,
     "Doğa, Hava Durumu ve Mevsimler": 1,
@@ -20,7 +20,7 @@
     "'pi' edatı ile tamlama gruplama": 1,
     "'la' edatı ile koşul, zaman ve bağlam cümleleri": 1,
     "'seme' ve 'ala' (fiil + ala + fiil) ile soru sorma": 2,
-    "Ön edatlar (tawa, lon, kepeken, tan, sama)": 1,
+    "Ön edatlar (tawa, lon, kepeken, tan, sama)": 2,
     "Yardımcı fiiller (wile, ken, sona, kama, awen, lukin)": 1,
     "Sıfat sıralaması ve çok anlamlı kelimelerin bağlamı": 1
   },
@@ -34,7 +34,7 @@
     "a": 2,
     "akesi": 0,
     "ala": 1,
-    "alasa": 0,
+    "alasa": 2,
     "ale": 1,
     "anpa": 2,
     "ante": 1,
@@ -51,7 +51,7 @@
     "jan": 1,
     "jelo": 0,
     "jo": 1,
-    "kala": 0,
+    "kala": 2,
     "kalama": 0,
     "kama": 1,
     "kasi": 0,
@@ -75,7 +75,7 @@
     "linja": 2,
     "lipu": 0,
     "loje": 0,
-    "lon": 1,
+    "lon": 2,
     "luka": 0,
     "lukin": 1,
     "lupa": 0,
@@ -105,9 +105,9 @@
     "open": 0,
     "pakala": 2,
     "pali": 1,
-    "palisa": 0,
+    "palisa": 2,
     "pan": 2,
-    "pana": 0,
+    "pana": 2,
     "pi": 4,
     "pilin": 2,
     "pimeja": 2,
@@ -136,7 +136,7 @@
     "suwi": 0,
     "tan": 1,
     "taso": 1,
-    "tawa": 4,
+    "tawa": 5,
     "telo": 0,
     "tenpo": 1,
     "toki": 0,
@@ -185,12 +185,12 @@
     "pata": 1,
     "peto": 0,
     "polinpin": 2,
-    "samu": 0,
+    "samu": 2,
     "taki": 2,
     "te": 2,
     "to": 2,
     "usawi": 2,
-    "wekama": 0,
+    "wekama": 2,
     "yupekosi": 0
   },
   "arsiv": [
@@ -268,15 +268,23 @@
       "gramer": "'seme' ve 'ala' (fiil + ala + fiil) ile soru sorma",
       "baslik": "Serbest Kürsü 9: [tawa awen wawa a] en [lukin unpa pali a] - Zanaat, Gizli Şehir ve Soru Sorma Sanatı",
       "url": "https://tokiponalilimusi.blogspot.com/2026/12/serbest-kursu-9-tawa-awen-wawa-en-lukin.html"
+    },
+    {
+      "no": 10,
+      "tarih": "2026-12-07",
+      "tur": "Bilim Kurgu ve Yıldızlararası Yolculuk Öyküsü (3 Sahneden Oluşan Atmosferik Bilim Kurgu)",
+      "gramer": "Ön edatlar (tawa, lon, kepeken, tan, sama)",
+      "baslik": "Serbest Kürsü 10: [tawa awen wawa a] en [kasi epiku lili] - Yıldızlararası Yolculuk ve Son Kelime",
+      "url": "https://tokiponalilimusi.blogspot.com/2026/12/serbest-kursu-10-tawa-awen-wawa-en-kasi.html"
     }
   ],
   "tur_sayaclari": {
     "Gizem ve Keşif Hikayesi (3 Sahneden Oluşan Soluksuz Anlatı)": 1,
-    "Bilim Kurgu ve Yıldızlararası Yolculuk Öyküsü (3 Sahneden Oluşan Atmosferik Bilim Kurgu)": 1,
+    "Bilim Kurgu ve Yıldızlararası Yolculuk Öyküsü (3 Sahneden Oluşan Atmosferik Bilim Kurgu)": 2,
     "Doğa, Büyülü Gerçekçilik ve Masalsı Fabl (3 Sahneden Oluşan Derinlikli Masal)": 1,
     "Felsefi Yolculuk ve İnsan Psikolojisi Hikayesi (3 Sahneden Oluşan Düşündürücü Anlatı)": 1,
     "Günlük Yaşam, Zanaat ve Gizli Şehir Efsanesi (3 Sahneden Oluşan Sıcak Hikaye)": 2
   },
-  "son_bolum_ozeti": "jan Tawa ve kala Lupa derin mağaralarda nena dağları ile usawi sihirlerinin sırrını aradı. 'seme' ve 'ala' yapıları ile zamanın ötesindeki sorular sormaya başladılar.",
-  "gelecek_kanca": "Zaman tamamen durdu ve gizemli kapının ardındaki asıl sır açığa çıktı. 10. bölümde evreni değiştirecek o son kelime yankılanacak."
+  "son_bolum_ozeti": "jan Tawa ve jan Keli, zaman kapısının ardında ön edatlar eşliğinde evrenin son bilgelik kelimesini buldu. Serbest Kürsü 10, yıldızlararası bir keşifle ebediyete mühürlendi.",
+  "gelecek_kanca": "Sır kapısının ardındaki sesler susmadı; bir sonraki sayıda yeni bir galaksinin kapıları aralanıyor. Acaba 11. bölümde hangi kayıp glif gün ışığına çıkacak?"
 }

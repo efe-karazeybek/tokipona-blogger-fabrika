@@ -1,5 +1,5 @@
 {
-  "toplam_yazi": 10,
+  "toplam_yazi": 11,
   "kategori_sayaclari": {
     "Günlük Yaşam ve Minimalizm Felsefesi": 0,
     "Doğa, Hava Durumu ve Mevsimler": 1,
@@ -16,7 +16,7 @@
   },
   "gramer_sayaclari": {
     "'li' edatı ile yüklem kurma ve çoklu yüklemler": 1,
-    "'e' edatı ile geçişli fiiller ve nesne kullanımı": 1,
+    "'e' edatı ile geçişli fiiller ve nesne kullanımı": 2,
     "'pi' edatı ile tamlama gruplama": 1,
     "'la' edatı ile koşul, zaman ve bağlam cümleleri": 1,
     "'seme' ve 'ala' (fiil + ala + fiil) ile soru sorma": 2,
@@ -65,7 +65,7 @@
     "kulupu": 0,
     "kute": 0,
     "la": 3,
-    "lape": 0,
+    "lape": 2,
     "laso": 0,
     "lawa": 0,
     "len": 0,
@@ -89,7 +89,7 @@
     "moli": 2,
     "monsi": 0,
     "mu": 2,
-    "mun": 0,
+    "mun": 2,
     "musi": 0,
     "mute": 1,
     "nanpa": 2,
@@ -119,7 +119,7 @@
     "pu": 2,
     "sama": 1,
     "seli": 2,
-    "selo": 0,
+    "selo": 2,
     "seme": 1,
     "sewi": 0,
     "sijelo": 1,
@@ -145,7 +145,7 @@
     "unpa": 2,
     "uta": 0,
     "utala": 0,
-    "walo": 0,
+    "walo": 2,
     "wan": 1,
     "waso": 0,
     "wawa": 0,
@@ -168,7 +168,7 @@
     "misikeke": 2,
     "ku": 0,
     "majuna": 2,
-    "powe": 0,
+    "powe": 2,
     "apeja": 0,
     "pake": 0,
     "po": 2,
@@ -183,7 +183,7 @@
     "kapesi": 2,
     "mulapisu": 2,
     "pata": 1,
-    "peto": 0,
+    "peto": 2,
     "polinpin": 2,
     "samu": 2,
     "taki": 2,
@@ -276,15 +276,23 @@
       "gramer": "Ön edatlar (tawa, lon, kepeken, tan, sama)",
       "baslik": "Serbest Kürsü 10: [tawa awen wawa a] en [kasi epiku lili] - Yıldızlararası Yolculuk ve Son Kelime",
       "url": "https://tokiponalilimusi.blogspot.com/2026/12/serbest-kursu-10-tawa-awen-wawa-en-kasi.html"
+    },
+    {
+      "no": 11,
+      "tarih": "2026-12-07",
+      "tur": "Felsefi Yolculuk ve İnsan Psikolojisi Hikayesi (3 Sahneden Oluşan Düşündürücü Anlatı)",
+      "gramer": "'e' edatı ile geçişli fiiller ve nesne kullanımı",
+      "baslik": "Serbest Kürsü 11: [kasi epiku lili] en [tawa awen wawa a] - Yeni Galaksi ve Kayıp Glifler",
+      "url": "https://tokiponalilimusi.blogspot.com/2026/12/serbest-kursu-11-kasi-epiku-lili-en.html"
     }
   ],
   "tur_sayaclari": {
     "Gizem ve Keşif Hikayesi (3 Sahneden Oluşan Soluksuz Anlatı)": 1,
     "Bilim Kurgu ve Yıldızlararası Yolculuk Öyküsü (3 Sahneden Oluşan Atmosferik Bilim Kurgu)": 2,
     "Doğa, Büyülü Gerçekçilik ve Masalsı Fabl (3 Sahneden Oluşan Derinlikli Masal)": 1,
-    "Felsefi Yolculuk ve İnsan Psikolojisi Hikayesi (3 Sahneden Oluşan Düşündürücü Anlatı)": 1,
+    "Felsefi Yolculuk ve İnsan Psikolojisi Hikayesi (3 Sahneden Oluşan Düşündürücü Anlatı)": 2,
     "Günlük Yaşam, Zanaat ve Gizli Şehir Efsanesi (3 Sahneden Oluşan Sıcak Hikaye)": 2
   },
-  "son_bolum_ozeti": "jan Tawa ve jan Keli, zaman kapısının ardında ön edatlar eşliğinde evrenin son bilgelik kelimesini buldu. Serbest Kürsü 10, yıldızlararası bir keşifle ebediyete mühürlendi.",
-  "gelecek_kanca": "Sır kapısının ardındaki sesler susmadı; bir sonraki sayıda yeni bir galaksinin kapıları aralanıyor. Acaba 11. bölümde hangi kayıp glif gün ışığına çıkacak?"
+  "son_bolum_ozeti": "jan Keli ve jan Tawa yeni bir galaksinin eşiğinde kayıp glifleri arayarak felsefi bir yolculuğa çıktı. 'e' edatı ile kurulan geçişli cümleler bu sayının temel gramer yapısını oluşturdu.",
+  "gelecek_kanca": "Sır kapısının ardındaki kayıp glif parıldamaya başladı; acaba 12. bölümde hangi antik uygarlığın dili gün yüzüne çıkacak?"
 }

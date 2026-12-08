@@ -1,5 +1,5 @@
 {
-  "toplam_yazi": 12,
+  "toplam_yazi": 13,
   "kategori_sayaclari": {
     "Günlük Yaşam ve Minimalizm Felsefesi": 0,
     "Doğa, Hava Durumu ve Mevsimler": 1,
@@ -17,7 +17,7 @@
   "gramer_sayaclari": {
     "'li' edatı ile yüklem kurma ve çoklu yüklemler": 2,
     "'e' edatı ile geçişli fiiller ve nesne kullanımı": 2,
-    "'pi' edatı ile tamlama gruplama": 1,
+    "'pi' edatı ile tamlama gruplama": 2,
     "'la' edatı ile koşul, zaman ve bağlam cümleleri": 1,
     "'seme' ve 'ala' (fiil + ala + fiil) ile soru sorma": 2,
     "Ön edatlar (tawa, lon, kepeken, tan, sama)": 2,
@@ -39,7 +39,7 @@
     "anpa": 2,
     "ante": 1,
     "anu": 2,
-    "awen": 0,
+    "awen": 2,
     "e": 0,
     "en": 0,
     "esun": 0,
@@ -78,7 +78,7 @@
     "lon": 2,
     "luka": 0,
     "lukin": 1,
-    "lupa": 0,
+    "lupa": 2,
     "ma": 1,
     "mama": 2,
     "mani": 0,
@@ -90,7 +90,7 @@
     "monsi": 0,
     "mu": 2,
     "mun": 2,
-    "musi": 0,
+    "musi": 2,
     "mute": 1,
     "nanpa": 2,
     "nasa": 0,
@@ -102,13 +102,13 @@
     "o": 0,
     "olin": 2,
     "ona": 1,
-    "open": 0,
+    "open": 2,
     "pakala": 2,
     "pali": 1,
     "palisa": 2,
     "pan": 2,
     "pana": 2,
-    "pi": 4,
+    "pi": 5,
     "pilin": 2,
     "pimeja": 2,
     "pini": 2,
@@ -129,7 +129,7 @@
     "sinpin": 2,
     "sitelen": 2,
     "sona": 1,
-    "soweli": 2,
+    "soweli": 3,
     "suli": 0,
     "suno": 2,
     "supa": 0,
@@ -169,10 +169,10 @@
     "ku": 0,
     "majuna": 2,
     "powe": 2,
-    "apeja": 0,
+    "apeja": 2,
     "pake": 0,
     "po": 2,
-    "san": 0,
+    "san": 2,
     "soto": 0,
     "teje": 0,
     "unu": 0,
@@ -292,15 +292,23 @@
       "gramer": "'li' edatı ile yüklem kurma ve çoklu yüklemler",
       "baslik": "Serbest Kürsü 12: [kasi epiku lili] en [pona olin nasa a] - Sisli Ormanlar ve Renkli Gliflerin Sırrı",
       "url": "https://tokiponalilimusi.blogspot.com/2026/12/serbest-kursu-12-kasi-epiku-lili-en.html"
+    },
+    {
+      "no": 13,
+      "tarih": "2026-12-08",
+      "tur": "Gizem ve Keşif Hikayesi (3 Sahneden Oluşan Soluksuz Anlatı)",
+      "gramer": "'pi' edatı ile tamlama gruplama",
+      "baslik": "Serbest Kürsü 13: [pona olin nasa a] en [kasi epiku lili] - Kayıp Kelimelerin Ötesinde",
+      "url": "https://tokiponalilimusi.blogspot.com/2026/12/serbest-kursu-13-pona-olin-nasa-en-kasi.html"
     }
   ],
   "tur_sayaclari": {
-    "Gizem ve Keşif Hikayesi (3 Sahneden Oluşan Soluksuz Anlatı)": 1,
+    "Gizem ve Keşif Hikayesi (3 Sahneden Oluşan Soluksuz Anlatı)": 2,
     "Bilim Kurgu ve Yıldızlararası Yolculuk Öyküsü (3 Sahneden Oluşan Atmosferik Bilim Kurgu)": 2,
     "Doğa, Büyülü Gerçekçilik ve Masalsı Fabl (3 Sahneden Oluşan Derinlikli Masal)": 2,
     "Felsefi Yolculuk ve İnsan Psikolojisi Hikayesi (3 Sahneden Oluşan Düşündürücü Anlatı)": 2,
     "Günlük Yaşam, Zanaat ve Gizli Şehir Efsanesi (3 Sahneden Oluşan Sıcak Hikaye)": 2
   },
-  "son_bolum_ozeti": "jan Keli ve soweli Pona sisli ormanda antik sinpin duvarını buldu ve çoklu yüklemlerle glifleri çözdü. Dilin renkli dünyası yeni bir kapı araladı.",
-  "gelecek_kanca": "Ormanın derinliklerinden gelen gizemli ses hangi eski şarkıyı fısıldıyor? 13. bölümde kayıp kelimelerin ötesine geçiyoruz."
+  "son_bolum_ozeti": "jan Keli ile soweli Pona sisli ormanda antik kapıyı buldu ve 'pi' edatıyla tamlamaları çözerek yeni bir keşif kapısı araladı. Kayıp kelimelerin yankısı, dostların yoluna ışık tuttu.",
+  "gelecek_kanca": "Kapının ardındaki gizemli koridorda hangi unutulmuş kelimeler yankılanıyor? 14. bölümde taş duvarların arkasındaki sırlar aydınlanıyor."
 }

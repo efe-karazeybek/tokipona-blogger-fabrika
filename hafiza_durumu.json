@@ -1,5 +1,5 @@
 {
-  "toplam_yazi": 11,
+  "toplam_yazi": 12,
   "kategori_sayaclari": {
     "Günlük Yaşam ve Minimalizm Felsefesi": 0,
     "Doğa, Hava Durumu ve Mevsimler": 1,
@@ -15,7 +15,7 @@
     "Sağlık, Beden ve Zihin Dengesi": 0
   },
   "gramer_sayaclari": {
-    "'li' edatı ile yüklem kurma ve çoklu yüklemler": 1,
+    "'li' edatı ile yüklem kurma ve çoklu yüklemler": 2,
     "'e' edatı ile geçişli fiiller ve nesne kullanımı": 2,
     "'pi' edatı ile tamlama gruplama": 1,
     "'la' edatı ile koşul, zaman ve bağlam cümleleri": 1,
@@ -61,7 +61,7 @@
     "kiwen": 0,
     "ko": 0,
     "kon": 1,
-    "kule": 0,
+    "kule": 2,
     "kulupu": 0,
     "kute": 0,
     "la": 3,
@@ -73,7 +73,7 @@
     "li": 2,
     "lili": 0,
     "linja": 2,
-    "lipu": 0,
+    "lipu": 2,
     "loje": 0,
     "lon": 2,
     "luka": 0,
@@ -125,8 +125,8 @@
     "sijelo": 1,
     "sike": 0,
     "sin": 3,
-    "sina": 0,
-    "sinpin": 0,
+    "sina": 2,
+    "sinpin": 2,
     "sitelen": 2,
     "sona": 1,
     "soweli": 2,
@@ -176,8 +176,8 @@
     "soto": 0,
     "teje": 0,
     "unu": 0,
-    "wa": 0,
-    "linluwi": 0,
+    "wa": 2,
+    "linluwi": 2,
     "su": 0,
     "oke": 0,
     "kapesi": 2,
@@ -284,15 +284,23 @@
       "gramer": "'e' edatı ile geçişli fiiller ve nesne kullanımı",
       "baslik": "Serbest Kürsü 11: [kasi epiku lili] en [tawa awen wawa a] - Yeni Galaksi ve Kayıp Glifler",
       "url": "https://tokiponalilimusi.blogspot.com/2026/12/serbest-kursu-11-kasi-epiku-lili-en.html"
+    },
+    {
+      "no": 12,
+      "tarih": "2026-12-08",
+      "tur": "Doğa, Büyülü Gerçekçilik ve Masalsı Fabl (3 Sahneden Oluşan Derinlikli Masal)",
+      "gramer": "'li' edatı ile yüklem kurma ve çoklu yüklemler",
+      "baslik": "Serbest Kürsü 12: [kasi epiku lili] en [pona olin nasa a] - Sisli Ormanlar ve Renkli Gliflerin Sırrı",
+      "url": "https://tokiponalilimusi.blogspot.com/2026/12/serbest-kursu-12-kasi-epiku-lili-en.html"
     }
   ],
   "tur_sayaclari": {
     "Gizem ve Keşif Hikayesi (3 Sahneden Oluşan Soluksuz Anlatı)": 1,
     "Bilim Kurgu ve Yıldızlararası Yolculuk Öyküsü (3 Sahneden Oluşan Atmosferik Bilim Kurgu)": 2,
-    "Doğa, Büyülü Gerçekçilik ve Masalsı Fabl (3 Sahneden Oluşan Derinlikli Masal)": 1,
+    "Doğa, Büyülü Gerçekçilik ve Masalsı Fabl (3 Sahneden Oluşan Derinlikli Masal)": 2,
     "Felsefi Yolculuk ve İnsan Psikolojisi Hikayesi (3 Sahneden Oluşan Düşündürücü Anlatı)": 2,
     "Günlük Yaşam, Zanaat ve Gizli Şehir Efsanesi (3 Sahneden Oluşan Sıcak Hikaye)": 2
   },
-  "son_bolum_ozeti": "jan Keli ve jan Tawa yeni bir galaksinin eşiğinde kayıp glifleri arayarak felsefi bir yolculuğa çıktı. 'e' edatı ile kurulan geçişli cümleler bu sayının temel gramer yapısını oluşturdu.",
-  "gelecek_kanca": "Sır kapısının ardındaki kayıp glif parıldamaya başladı; acaba 12. bölümde hangi antik uygarlığın dili gün yüzüne çıkacak?"
+  "son_bolum_ozeti": "jan Keli ve soweli Pona sisli ormanda antik sinpin duvarını buldu ve çoklu yüklemlerle glifleri çözdü. Dilin renkli dünyası yeni bir kapı araladı.",
+  "gelecek_kanca": "Ormanın derinliklerinden gelen gizemli ses hangi eski şarkıyı fısıldıyor? 13. bölümde kayıp kelimelerin ötesine geçiyoruz."
 }

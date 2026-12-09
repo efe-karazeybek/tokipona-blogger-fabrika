@@ -1,5 +1,5 @@
 {
-  "toplam_yazi": 13,
+  "toplam_yazi": 14,
   "kategori_sayaclari": {
     "Günlük Yaşam ve Minimalizm Felsefesi": 0,
     "Doğa, Hava Durumu ve Mevsimler": 1,
@@ -21,7 +21,7 @@
     "'la' edatı ile koşul, zaman ve bağlam cümleleri": 1,
     "'seme' ve 'ala' (fiil + ala + fiil) ile soru sorma": 2,
     "Ön edatlar (tawa, lon, kepeken, tan, sama)": 2,
-    "Yardımcı fiiller (wile, ken, sona, kama, awen, lukin)": 1,
+    "Yardımcı fiiller (wile, ken, sona, kama, awen, lukin)": 2,
     "Sıfat sıralaması ve çok anlamlı kelimelerin bağlamı": 1
   },
   "format_sayaclari": {
@@ -32,7 +32,7 @@
   },
   "kelime_frekansi": {
     "a": 2,
-    "akesi": 0,
+    "akesi": 2,
     "ala": 1,
     "alasa": 2,
     "ale": 1,
@@ -63,7 +63,7 @@
     "kon": 1,
     "kule": 2,
     "kulupu": 0,
-    "kute": 0,
+    "kute": 2,
     "la": 3,
     "lape": 2,
     "laso": 0,
@@ -130,7 +130,7 @@
     "sitelen": 2,
     "sona": 1,
     "soweli": 3,
-    "suli": 0,
+    "suli": 2,
     "suno": 2,
     "supa": 0,
     "suwi": 0,
@@ -147,7 +147,7 @@
     "utala": 0,
     "walo": 2,
     "wan": 1,
-    "waso": 0,
+    "waso": 2,
     "wawa": 0,
     "weka": 0,
     "wile": 1,
@@ -164,7 +164,7 @@
     "epiku": 2,
     "kokosila": 2,
     "lanpan": 0,
-    "n": 0,
+    "n": 2,
     "misikeke": 2,
     "ku": 0,
     "majuna": 2,
@@ -175,7 +175,7 @@
     "san": 2,
     "soto": 0,
     "teje": 0,
-    "unu": 0,
+    "unu": 2,
     "wa": 2,
     "linluwi": 2,
     "su": 0,
@@ -300,15 +300,23 @@
       "gramer": "'pi' edatı ile tamlama gruplama",
       "baslik": "Serbest Kürsü 13: [pona olin nasa a] en [kasi epiku lili] - Kayıp Kelimelerin Ötesinde",
       "url": "https://tokiponalilimusi.blogspot.com/2026/12/serbest-kursu-13-pona-olin-nasa-en-kasi.html"
+    },
+    {
+      "no": 14,
+      "tarih": "2026-12-09",
+      "tur": "Gizem ve Keşif Hikayesi (3 Sahneden Oluşan Soluksuz Anlatı)",
+      "gramer": "Yardımcı fiiller (wile, ken, sona, kama, awen, lukin)",
+      "baslik": "Serbest Kürsü 14: [lukin unpa pali a] en [suno open nasin a] - Derin Mağaralar ve Antik Koridorun Sırrı",
+      "url": "https://tokiponalilimusi.blogspot.com/2026/12/serbest-kursu-14-lukin-unpa-pali-en.html"
     }
   ],
   "tur_sayaclari": {
-    "Gizem ve Keşif Hikayesi (3 Sahneden Oluşan Soluksuz Anlatı)": 2,
+    "Gizem ve Keşif Hikayesi (3 Sahneden Oluşan Soluksuz Anlatı)": 3,
     "Bilim Kurgu ve Yıldızlararası Yolculuk Öyküsü (3 Sahneden Oluşan Atmosferik Bilim Kurgu)": 2,
     "Doğa, Büyülü Gerçekçilik ve Masalsı Fabl (3 Sahneden Oluşan Derinlikli Masal)": 2,
     "Felsefi Yolculuk ve İnsan Psikolojisi Hikayesi (3 Sahneden Oluşan Düşündürücü Anlatı)": 2,
     "Günlük Yaşam, Zanaat ve Gizli Şehir Efsanesi (3 Sahneden Oluşan Sıcak Hikaye)": 2
   },
-  "son_bolum_ozeti": "jan Keli ile soweli Pona sisli ormanda antik kapıyı buldu ve 'pi' edatıyla tamlamaları çözerek yeni bir keşif kapısı araladı. Kayıp kelimelerin yankısı, dostların yoluna ışık tuttu.",
-  "gelecek_kanca": "Kapının ardındaki gizemli koridorda hangi unutulmuş kelimeler yankılanıyor? 14. bölümde taş duvarların arkasındaki sırlar aydınlanıyor."
+  "son_bolum_ozeti": "kala Lupa ve jan Sona antik koridorda buluşarak taş duvarların arkasındaki gizemli kelimeleri keşfetti. Yardımcı fiillerin rehberliğinde unutulmuş diyarın sırları gün yüzüne çıktı.",
+  "gelecek_kanca": "Bir sonraki bölümde, taş duvarların ardındaki en büyük sır ve kayıp gliflerin gerçek anlamı nihayet açığa çıkacak. Acaba dostlar yeni kapının ardında hangi sürprizle karşılaşacak?"
 }

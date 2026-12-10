@@ -1,5 +1,5 @@
 {
-  "toplam_yazi": 15,
+  "toplam_yazi": 16,
   "kategori_sayaclari": {
     "Günlük Yaşam ve Minimalizm Felsefesi": 0,
     "Doğa, Hava Durumu ve Mevsimler": 1,
@@ -22,7 +22,7 @@
     "'seme' ve 'ala' (fiil + ala + fiil) ile soru sorma": 2,
     "Ön edatlar (tawa, lon, kepeken, tan, sama)": 2,
     "Yardımcı fiiller (wile, ken, sona, kama, awen, lukin)": 2,
-    "Sıfat sıralaması ve çok anlamlı kelimelerin bağlamı": 1
+    "Sıfat sıralaması ve çok anlamlı kelimelerin bağlamı": 2
   },
   "format_sayaclari": {
     "İki Kişilik Günlük Diyalog (Soru-Cevap Akışlı)": 1,
@@ -42,7 +42,7 @@
     "awen": 2,
     "e": 0,
     "en": 0,
-    "esun": 0,
+    "esun": 2,
     "ijo": 1,
     "ike": 1,
     "ilo": 0,
@@ -54,7 +54,7 @@
     "kala": 2,
     "kalama": 0,
     "kama": 1,
-    "kasi": 0,
+    "kasi": 2,
     "ken": 2,
     "kepeken": 2,
     "kili": 0,
@@ -93,7 +93,7 @@
     "musi": 2,
     "mute": 1,
     "nanpa": 2,
-    "nasa": 0,
+    "nasa": 2,
     "nasin": 1,
     "nena": 2,
     "ni": 1,
@@ -112,7 +112,7 @@
     "pilin": 2,
     "pimeja": 2,
     "pini": 2,
-    "pipi": 0,
+    "pipi": 2,
     "poka": 2,
     "poki": 0,
     "pona": 1,
@@ -153,11 +153,11 @@
     "wile": 1,
     "tonsi": 2,
     "kin": 2,
-    "namako": 0,
+    "namako": 2,
     "kipisi": 1,
     "leko": 2,
     "monsuta": 2,
-    "jasima": 0,
+    "jasima": 2,
     "kijetesantakalu": 2,
     "soko": 0,
     "meso": 0,
@@ -316,15 +316,23 @@
       "gramer": "'la' edatı ile koşul, zaman ve bağlam cümleleri",
       "baslik": "Serbest Kürsü 15: [pona olin nasa a] en [tawa awen wawa a] - Kayıp Gliflerin Sırrı ve Yeni Kapı",
       "url": "https://tokiponalilimusi.blogspot.com/2026/12/serbest-kursu-15-pona-olin-nasa-en-tawa.html"
+    },
+    {
+      "no": 16,
+      "tarih": "2026-12-10",
+      "tur": "Bilim Kurgu ve Yıldızlararası Yolculuk Öyküsü (3 Sahneden Oluşan Atmosferik Bilim Kurgu)",
+      "gramer": "Sıfat sıralaması ve çok anlamlı kelimelerin bağlamı",
+      "baslik": "Serbest Kürsü 16: [suno open nasin a] en [pona olin nasa a] - Yıldızlararası Yolculuk ve Kozmik Glifler",
+      "url": "https://tokiponalilimusi.blogspot.com/2026/12/serbest-kursu-16-suno-open-nasin-en.html"
     }
   ],
   "tur_sayaclari": {
     "Gizem ve Keşif Hikayesi (3 Sahneden Oluşan Soluksuz Anlatı)": 3,
-    "Bilim Kurgu ve Yıldızlararası Yolculuk Öyküsü (3 Sahneden Oluşan Atmosferik Bilim Kurgu)": 2,
+    "Bilim Kurgu ve Yıldızlararası Yolculuk Öyküsü (3 Sahneden Oluşan Atmosferik Bilim Kurgu)": 3,
     "Doğa, Büyülü Gerçekçilik ve Masalsı Fabl (3 Sahneden Oluşan Derinlikli Masal)": 2,
     "Felsefi Yolculuk ve İnsan Psikolojisi Hikayesi (3 Sahneden Oluşan Düşündürücü Anlatı)": 3,
     "Günlük Yaşam, Zanaat ve Gizli Şehir Efsanesi (3 Sahneden Oluşan Sıcak Hikaye)": 2
   },
-  "son_bolum_ozeti": "[pona olin nasa a] ve [tawa awen wawa a] antik taş kapının ardındaki sırları 'la' edatının rehberliğinde açığa çıkardı. Yeni kapının eşiğinde bilgelik ve macera birleşti.",
-  "gelecek_kanca": "Bir sonraki bölümde, kayıp gliflerin taşıdığı kozmik mesajlar nihayet çözülecek ve kahramanlar yeni bir boyuta adım atacak. Acaba bu kapının ardındaki evren onlara hangi unutulmuş dili fısıldayacak?"
+  "son_bolum_ozeti": "[suno open nasin a] ve [pona olin nasa a], yıldız gözlemevinden antik kapıya kadar uzanan yolda kozmik gliflerin sırrını çözdü. Yeni boyutun kapısı, okura sıfat sıralaması ve bağlamsal kelime zenginliğiyle açıldı.",
+  "gelecek_kanca": "Bir sonraki bölümde, antik kapının ardındaki boyutun timsahlar ve uçan adalarla dolu ezeli sırrı gün yüzüne çıkacak. Acaba kahramanlarımız bu yeni evrende hangi unutulmuş dille karşılaşacak?"
 }

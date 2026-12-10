@@ -1,5 +1,5 @@
 {
-  "toplam_yazi": 16,
+  "toplam_yazi": 17,
   "kategori_sayaclari": {
     "Günlük Yaşam ve Minimalizm Felsefesi": 0,
     "Doğa, Hava Durumu ve Mevsimler": 1,
@@ -18,7 +18,7 @@
     "'li' edatı ile yüklem kurma ve çoklu yüklemler": 2,
     "'e' edatı ile geçişli fiiller ve nesne kullanımı": 2,
     "'pi' edatı ile tamlama gruplama": 2,
-    "'la' edatı ile koşul, zaman ve bağlam cümleleri": 2,
+    "'la' edatı ile koşul, zaman ve bağlam cümleleri": 3,
     "'seme' ve 'ala' (fiil + ala + fiil) ile soru sorma": 2,
     "Ön edatlar (tawa, lon, kepeken, tan, sama)": 2,
     "Yardımcı fiiller (wile, ken, sona, kama, awen, lukin)": 2,
@@ -49,7 +49,7 @@
     "insa": 2,
     "jaki": 2,
     "jan": 1,
-    "jelo": 0,
+    "jelo": 2,
     "jo": 1,
     "kala": 2,
     "kalama": 0,
@@ -74,14 +74,14 @@
     "lili": 2,
     "linja": 2,
     "lipu": 2,
-    "loje": 0,
+    "loje": 2,
     "lon": 2,
-    "luka": 0,
+    "luka": 2,
     "lukin": 1,
     "lupa": 2,
     "ma": 1,
     "mama": 2,
-    "mani": 0,
+    "mani": 2,
     "meli": 0,
     "mi": 1,
     "mije": 2,
@@ -163,7 +163,7 @@
     "meso": 0,
     "epiku": 2,
     "kokosila": 2,
-    "lanpan": 0,
+    "lanpan": 2,
     "n": 2,
     "misikeke": 2,
     "ku": 0,
@@ -191,7 +191,7 @@
     "to": 2,
     "usawi": 2,
     "wekama": 2,
-    "yupekosi": 0
+    "yupekosi": 2
   },
   "arsiv": [
     {
@@ -324,15 +324,23 @@
       "gramer": "Sıfat sıralaması ve çok anlamlı kelimelerin bağlamı",
       "baslik": "Serbest Kürsü 16: [suno open nasin a] en [pona olin nasa a] - Yıldızlararası Yolculuk ve Kozmik Glifler",
       "url": "https://tokiponalilimusi.blogspot.com/2026/12/serbest-kursu-16-suno-open-nasin-en.html"
+    },
+    {
+      "no": 17,
+      "tarih": "2026-12-10",
+      "tur": "Doğa, Büyülü Gerçekçilik ve Masalsı Fabl (3 Sahneden Oluşan Derinlikli Masal)",
+      "gramer": "'la' edatı ile koşul, zaman ve bağlam cümleleri",
+      "baslik": "Serbest Kürsü 17: [lukin unpa pali a] en [suno open nasin a] - Timsahların Ülkesi ve Unutulmuş Adalar",
+      "url": "https://tokiponalilimusi.blogspot.com/2026/12/serbest-kursu-17-lukin-unpa-pali-en.html"
     }
   ],
   "tur_sayaclari": {
     "Gizem ve Keşif Hikayesi (3 Sahneden Oluşan Soluksuz Anlatı)": 3,
     "Bilim Kurgu ve Yıldızlararası Yolculuk Öyküsü (3 Sahneden Oluşan Atmosferik Bilim Kurgu)": 3,
-    "Doğa, Büyülü Gerçekçilik ve Masalsı Fabl (3 Sahneden Oluşan Derinlikli Masal)": 2,
+    "Doğa, Büyülü Gerçekçilik ve Masalsı Fabl (3 Sahneden Oluşan Derinlikli Masal)": 3,
     "Felsefi Yolculuk ve İnsan Psikolojisi Hikayesi (3 Sahneden Oluşan Düşündürücü Anlatı)": 3,
     "Günlük Yaşam, Zanaat ve Gizli Şehir Efsanesi (3 Sahneden Oluşan Sıcak Hikaye)": 2
   },
-  "son_bolum_ozeti": "[suno open nasin a] ve [pona olin nasa a], yıldız gözlemevinden antik kapıya kadar uzanan yolda kozmik gliflerin sırrını çözdü. Yeni boyutun kapısı, okura sıfat sıralaması ve bağlamsal kelime zenginliğiyle açıldı.",
-  "gelecek_kanca": "Bir sonraki bölümde, antik kapının ardındaki boyutun timsahlar ve uçan adalarla dolu ezeli sırrı gün yüzüne çıkacak. Acaba kahramanlarımız bu yeni evrende hangi unutulmuş dille karşılaşacak?"
+  "son_bolum_ozeti": "[lukin unpa pali a] ve [suno open nasin a], timsahların ve uçan adaların bulunduğu gizemli boyuta ulaştı. 'la' bağlacı eşliğinde unutulmuş kelimeler ve hazineler keşfedildi.",
+  "gelecek_kanca": "Bir sonraki bölümde, antik kütüphanenin kapıları aralanacak ve kahramanlarımız en eski kelimenin sırrıyla yüzleşecek. Acaba hangi kayıp dil yeniden canlanacak?"
 }
